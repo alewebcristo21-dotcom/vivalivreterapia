@@ -63,6 +63,12 @@
     .nav-icon { font-size: 1.1rem; width: 20px; text-align: center; flex-shrink: 0; }
     .nav-badge { margin-left: auto; background: var(--sage-dk); color: var(--white); font-size: 0.62rem; padding: 0.15rem 0.5rem; border-radius: 2rem; }
     .nav-soon { margin-left: auto; background: rgba(196,168,130,0.2); color: var(--terra); font-size: 0.6rem; padding: 0.15rem 0.5rem; border-radius: 2rem; letter-spacing: 0.05em; }
+    .voltar-site { position: fixed; top: 1rem; left: 1.2rem; z-index: 60; color: var(--sage-lt); text-decoration: none; font-size: 0.82rem; font-weight: 500; padding: 0.5rem 1rem; border: 1px solid rgba(181,204,182,0.35); border-radius: 2rem; background: rgba(46,40,32,0.5); backdrop-filter: blur(6px); }
+    .voltar-site:hover { background: rgba(79,122,82,0.35); }
+    .topbar-back { color: var(--sage-dk); text-decoration: none; font-size: 0.78rem; font-weight: 500; white-space: nowrap; padding: 0.45rem 0.9rem; border: 1px solid var(--sage-lt); border-radius: 2rem; }
+    .topbar-back:hover { background: rgba(79,122,82,0.08); }
+    .sidebar-back { display: block; text-align: center; text-decoration: none; font-size: 0.8rem; color: var(--sage-lt); border: 1px solid rgba(181,204,182,0.3); border-radius: 2rem; padding: 0.55rem 0; margin-bottom: 0.9rem; }
+    .sidebar-back:hover { background: rgba(181,204,182,0.12); }
     .sidebar-footer { padding: 1.2rem 1.8rem; border-top: 1px solid rgba(253,250,246,0.08); }
     .logout-btn { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: rgba(253,250,246,0.35); cursor: pointer; background: none; border: none; font-family: 'Jost', sans-serif; transition: color .3s; padding: 0; }
     .logout-btn:hover { color: rgba(253,250,246,0.7); }
@@ -179,6 +185,7 @@
 <body>
 <!-- LOGIN -->
 <div id="loginPage">
+  <a class="voltar-site" href="/">← Voltar ao site</a>
   <div class="login-dandelion">✾</div>
   <div class="login-card">
     <p class="login-eyebrow">Área Exclusiva</p>
@@ -254,6 +261,7 @@
         </div>
       </nav>
       <div class="sidebar-footer">
+        <a class="sidebar-back" href="/">← Voltar ao site</a>
         <button class="logout-btn" onclick="doLogout()">↩ Sair da conta</button>
       </div>
     </aside>
@@ -261,6 +269,7 @@
       <div class="topbar">
         <div class="topbar-title" id="topbarTitle">Início</div>
         <div class="topbar-right">
+          <a class="topbar-back" href="/">← Site</a>
           <button class="topbar-mavc" onclick="showPage('mentora')">🌿 Falar com a Mentora</button>
         </div>
       </div>
@@ -1713,6 +1722,8 @@
     #mobileNav { display:none; position:fixed; bottom:0; left:0; right:0; z-index:100; background:var(--text); border-top:1px solid rgba(255,255,255,0.1); justify-content:space-around; padding:0.5rem 0 0.8rem; }
     #mobileNav button { background:none; border:none; color:rgba(255,255,255,0.5); font-size:0.6rem; display:flex; flex-direction:column; align-items:center; gap:0.2rem; cursor:pointer; padding:0.3rem 0.5rem; font-family:'Jost',sans-serif; }
     #mobileNav button span { font-size:1.2rem; }
+    #loginPage:not([style*="none"]) ~ #mobileNav { display:none !important; }
+    @media (max-width: 600px) { .topbar { padding: 1rem 1rem; gap: .5rem; } .topbar-title { font-size: 1.15rem; } .topbar-right { gap: .5rem; } .topbar-mavc { padding: .5rem .8rem; font-size: .7rem; white-space: nowrap; } }
   </style>
   <button onclick="showPage('dashboard')"><span>🏠</span>Início</button>
   <button onclick="showPage('mentora')"><span>🌿</span>Mentora</button>
