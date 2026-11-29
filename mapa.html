@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mapa do Momento Presente · Viva Livre Terapias</title>
+<meta name="description" content="Exercício gratuito de autoconhecimento sistémico, pela psicóloga Mônica Alice Voelz." />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#F5EFE6;--sand:#E8DDD0;--sage:#7A9E7E;--sage-dk:#4F7A52;--sage-lt:#B5CCB6;--terra:#C4A882;--terra-dk:#9A7A56;--text:#2E2820;--text-lt:#6B5D52;--white:#FDFAF6;--gold:#C9A96E}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);min-height:100dvh}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.4rem;background:rgba(245,239,230,.95);border-bottom:1px solid rgba(196,168,130,.25);position:sticky;top:0;z-index:20}
+.top a{text-decoration:none;color:var(--text)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem}.logo em{color:var(--sage-dk)}
+.top .back{font-size:.78rem;color:var(--sage-dk);font-weight:500}
+.hero{text-align:center;padding:2.6rem 1.4rem 1.6rem;max-width:720px;margin:0 auto}
+.hero .tag{display:inline-block;background:#E8F3D6;color:#2F5A1E;font-size:.65rem;letter-spacing:.16em;padding:.3rem .8rem;border-radius:2rem;margin-bottom:.9rem;font-weight:500}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:2.4rem;line-height:1.1;margin-bottom:.8rem}.hero h1 em{color:var(--sage-dk)}
+.hero p{font-size:.95rem;font-weight:300;line-height:1.8;color:var(--text-lt)}
+.wrap{padding:0 1.2rem 3rem}
+
+          .teia-wrap{max-width:720px;margin:0 auto}.teia-card{background:var(--white);border-radius:1.5rem;border:1px solid var(--sand);padding:2rem;margin-bottom:1.2rem}.teia-num{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sage-dk);margin-bottom:0.4rem}.teia-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;margin-bottom:0.3rem}.teia-desc{font-size:0.8rem;color:var(--text-lt);margin-bottom:1rem;font-weight:300}.teia-field{width:100%;padding:0.8rem 1rem;background:var(--cream);border:1.5px solid transparent;border-radius:0.8rem;font-family:'Jost',sans-serif;font-size:0.88rem;color:var(--text);resize:vertical;min-height:72px;outline:none;transition:border-color .3s;margin-bottom:0.8rem;line-height:1.6}.teia-field:focus{border-color:var(--sage)}.teia-field-sm{min-height:52px}.teia-final{background:linear-gradient(135deg,var(--text),#3d3028);border-radius:1.5rem;padding:2rem;text-align:center;color:var(--white);margin-bottom:1.2rem}.teia-final p{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;font-style:italic;line-height:1.5}.teia-final strong{color:var(--sage-lt)}.teia-actions{display:flex;gap:1rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap}.teia-btn{padding:0.8rem 2rem;border-radius:3rem;font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:500;cursor:pointer;transition:all .3s;border:none}.teia-btn.primary{background:linear-gradient(135deg,#3d6140,var(--sage-dk));color:white;box-shadow:0 6px 20px rgba(79,122,82,0.3)}.teia-btn.secondary{background:none;border:1.5px solid var(--sand);color:var(--text-lt)}.teia-success{display:none;background:rgba(79,122,82,0.08);border:1px solid var(--sage-lt);border-radius:1rem;padding:1rem 1.5rem;text-align:center;margin-top:1rem;font-size:0.85rem;color:var(--sage-dk)}
+          #printSheet{display:none;}
+          @media print{
+            body *{visibility:hidden !important;}
+            #printSheet, #printSheet *{visibility:visible !important;}
+            #printSheet{display:block !important;position:absolute;left:0;top:0;width:100%;padding:1.5rem 2rem;}
+          }
+        
+.teia-card{box-shadow:0 4px 18px rgba(46,40,32,.05)}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.modal{position:fixed;inset:0;background:rgba(30,24,18,.62);display:none;align-items:center;justify-content:center;padding:1.2rem;z-index:50}
+.modal.on{display:flex}
+.mbox{background:var(--white);border-radius:1.6rem;max-width:400px;width:100%;padding:2rem 1.6rem;text-align:center;position:relative}
+.mbox h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.6rem;margin-bottom:.5rem}
+.mbox p.s{font-size:.84rem;line-height:1.65;color:var(--text-lt);margin-bottom:1.1rem}
+.mbox input{width:100%;padding:.85rem 1rem;border:1.5px solid var(--sand);border-radius:.8rem;font-family:inherit;font-size:.9rem;background:var(--cream);margin-bottom:.7rem;outline:none}
+.mbox input:focus{border-color:var(--sage)}
+.mbtn{width:100%;padding:.9rem;border:none;border-radius:3rem;background:linear-gradient(135deg,#3d6140,var(--sage-dk));color:#fff;font-family:inherit;font-size:.9rem;font-weight:500;cursor:pointer}
+.mbtn.alt{white-space:nowrap;background:linear-gradient(135deg,#9A7A56,#C4A882);display:block;text-decoration:none;margin-top:.7rem}
+.mclose{position:absolute;top:.8rem;right:1rem;background:none;border:none;font-size:1.3rem;color:var(--text-lt);cursor:pointer}
+.merr{color:#b3402a;font-size:.78rem;margin-bottom:.6rem;display:none}
+.mdiv{font-size:.72rem;color:var(--text-lt);margin:1rem 0 .2rem;letter-spacing:.06em}
+@media(min-width:700px){.hero h1{font-size:3rem}}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="/">✾ Viva <em>Livre</em> Terapias</a><a class="back" href="/#apps">← Todas as aplicações</a></div>
+<div class="hero">
+  <span class="tag">GRÁTIS</span>
+  <h1>Mapa do <em>Momento Presente</em></h1>
+  <p>Um exercício de autoconhecimento sistémico para olhares com calma para o que estás a viver. Podes fazer e imprimir sem custo. O <strong>diagnóstico sistémico</strong> do teu mapa é exclusivo para membros.</p>
+</div>
+<div class="wrap">
+<div id="printSheet"></div>
+<div class="teia-wrap">
+          <div class="teia-card"><div class="teia-num">1 · O Momento</div><div class="teia-title">Onde estou agora?</div><div class="teia-desc">O que está acontecendo na tua vida neste momento?</div><textarea class="teia-field" id="t1" placeholder="Neste momento da minha vida, o que está presente é..."></textarea></div>
+          <div class="teia-card"><div class="teia-num">2 · O Sistema</div><div class="teia-title">O que eu e meu sistema familiar temos a ver com isso?</div><div class="teia-desc">Como a tua história familiar pode estar influenciando este momento?</div><textarea class="teia-field" id="t2" placeholder="Na minha família de origem, este tema aparecia como..."></textarea></div>
+          <div class="teia-card"><div class="teia-num">3 · Os Fios</div><div class="teia-title">Quem e o quê está conectado a isto?</div><div class="teia-desc">Observe as pessoas, emoções e padrões que aparecem neste momento.</div><textarea class="teia-field teia-field-sm" id="t3a" placeholder="As pessoas que fazem parte deste momento são..."></textarea><textarea class="teia-field teia-field-sm" id="t3b" placeholder="As emoções que sinto quando penso nisto são..."></textarea><textarea class="teia-field teia-field-sm" id="t3c" placeholder="Este padrão já se repetiu antes quando..."></textarea></div>
+          <div class="teia-card"><div class="teia-num">4 · A Lealdade</div><div class="teia-title">A quem ou ao quê estou sendo leal?</div><div class="teia-desc">Na terapia sistémica, muitas vezes repetimos padrões por lealdade inconsciente.</div><textarea class="teia-field" id="t4" placeholder="Ao manter esta situação, talvez esteja sendo leal a..."></textarea></div>
+          <div class="teia-card"><div class="teia-num">5 · A Permissão</div><div class="teia-title">Tens permissão para mudar?</div><div class="teia-desc">Às vezes precisamos de nos dar permissão para viver de forma diferente dos nossos ancestrais.</div><textarea class="teia-field teia-field-sm" id="t5a" placeholder="Escreva aqui as coisas que você quer obter ou realizar..."></textarea><textarea class="teia-field teia-field-sm" id="t5b" placeholder="Para mudar, precisaria deixar de ser leal a..."></textarea></div>
+          <div class="teia-card"><div class="teia-num">6 · O que está oculto</div><div class="teia-title">O que ainda não estás a ver claramente?</div><div class="teia-desc">Com olhos suaves e sem julgamento.</div><textarea class="teia-field" id="t6" placeholder="O que ainda não estou vendo com clareza é..."></textarea></div>
+          <div class="teia-card"><div class="teia-num">7 · O Próximo Passo</div><div class="teia-title">Qual é o teu próximo passo consciente?</div><div class="teia-desc">Um pequeno movimento feito com consciência vale mais do que grandes planos.</div><textarea class="teia-field" id="t7" placeholder="O passo consciente que escolho dar hoje é..."></textarea></div>
+          <div class="teia-card"><div class="teia-num">8 · O Reflexo</div><div class="teia-title">O que mudou depois de agires?</div><div class="teia-desc">Preenche este campo depois de dar o teu passo consciente.</div><textarea class="teia-field" id="t8" placeholder="Depois de dar o meu passo consciente, percebi que..."></textarea></div>
+          <div class="teia-final"><p>"Estou presente no meu momento.<br/><strong>Eu escolho caminhar com consciência.</strong>"</p></div>
+          <div class="teia-actions">
+            <button class="teia-btn primary" onclick="saveTeia()">✾ Guardar o meu exercício</button>
+            <button class="teia-btn primary" onclick="pedirDiagnostico()" style="background:linear-gradient(135deg,#2E2820,#4a3a2e);">🔒 Ver o meu diagnóstico (membros)</button>
+            <button class="teia-btn secondary" onclick="printTeia()">🖨️ Imprimir</button>
+            <button class="teia-btn secondary" onclick="clearTeia()">↺ Novo exercício</button>
+          </div>
+          <div class="teia-success" id="teiaSuccess">✅ Exercício guardado! Continue a sua jornada. 🌿</div>
+          <div id="diagnosticoBox" style="display:none;margin-top:1.5rem;">
+            <div style="background:linear-gradient(135deg,#2E2820,#3d3028);border-radius:1.5rem;padding:2rem;color:white;position:relative;overflow:hidden;">
+              <div style="font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(181,204,182,0.7);margin-bottom:0.8rem;">Diagnóstico Sistémico</div>
+              <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;margin-bottom:1.2rem;color:white;">O que o teu Mapa revela</h3>
+              <div id="diagnosticoLoading" style="display:flex;gap:4px;margin-bottom:1rem;"><div style="width:8px;height:8px;border-radius:50%;background:var(--sage-lt);animation:bounce .8s infinite;"></div><div style="width:8px;height:8px;border-radius:50%;background:var(--sage-lt);animation:bounce .8s .15s infinite;"></div><div style="width:8px;height:8px;border-radius:50%;background:var(--sage-lt);animation:bounce .8s .3s infinite;"></div></div>
+              <div id="diagnosticoTexto" style="font-size:0.9rem;line-height:1.8;color:rgba(253,250,246,0.85);display:none;"></div>
+              <div id="diagnosticoAcao" style="display:none;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(253,250,246,0.1);gap:0.8rem;flex-wrap:wrap;"><button onclick="printTeia()" style="background:rgba(253,250,246,0.12);color:white;border:1.5px solid rgba(253,250,246,0.3);border-radius:2rem;padding:0.7rem 1.8rem;font-family:'Jost',sans-serif;font-size:0.8rem;cursor:pointer;">🖨️ Baixar PDF com o diagnóstico</button><button onclick="window.open('https://vivalivreterapia.com/#agendamento')" style="background:var(--sage-dk);color:white;border:none;border-radius:2rem;padding:0.7rem 1.8rem;font-family:'Jost',sans-serif;font-size:0.8rem;cursor:pointer;">📅 Aprofundar com a Mônica</button></div>
+            </div>
+          </div>
+        </div>
+</div>
+
+<div class="modal" id="gate">
+  <div class="mbox">
+    <button class="mclose" onclick="fecharGate()" aria-label="Fechar">×</button>
+    <h3>🔒 Diagnóstico para membros</h3>
+    <p class="s"><strong>Já és membro?</strong> Entra para ver o diagnóstico do teu mapa.</p>
+    <input type="email" id="gEmail" placeholder="O teu email" autocomplete="email" />
+    <input type="password" id="gPass" placeholder="A tua senha" autocomplete="current-password" onkeydown="if(event.key==='Enter')entrarGate()" />
+    <div class="merr" id="gErr"></div>
+    <button class="mbtn" onclick="entrarGate()">Entrar e ver o diagnóstico</button>
+    <div class="mdiv">Ainda não és membro?</div>
+    <a class="mbtn alt" href="https://go.hotmart.com/L108265359X" target="_blank" rel="noopener">🌿 Quero ser membro · 10 €/mês</a>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL='https://osedrmafpqwfbeaajkiz.supabase.co';
+const SUPABASE_KEY='sb_publishable_dEyv8NdRi4pf6FDBMbCUFA_2FPVxUAA';
+const EDGE_BASE=SUPABASE_URL+'/functions/v1';
+const CHAT_APP_SECRET='Ab15I2V_0EuEFus1Xz0qJXUSmddbHi2073zdD6JRjjg';
+let authToken=null;
+try{authToken=sessionStorage.getItem('vl_token')||null;}catch(e){}
+async function callChat(system,messages,max_tokens){
+  const res=await fetch(`${EDGE_BASE}/bright-processor`,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'x-app-secret':CHAT_APP_SECRET},body:JSON.stringify({system,messages,max_tokens})});
+  return res.json();
+}
+async function callAuth(body){
+  const headers={'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY};
+  const res=await fetch(`${EDGE_BASE}/auth`,{method:'POST',headers,body:JSON.stringify(body)});
+  return res.json();
+}
+function pedirDiagnostico(){
+  if(!document.getElementById('t1')?.value?.trim()){alert('Por favor preenche pelo menos a primeira questão! 🌿');return;}
+  if(authToken){getDiagnostico();return;}
+  document.getElementById('gate').classList.add('on');
+}
+function fecharGate(){document.getElementById('gate').classList.remove('on');}
+async function entrarGate(){
+  const email=document.getElementById('gEmail').value.trim(),senha=document.getElementById('gPass').value.trim(),err=document.getElementById('gErr');
+  err.style.display='none';
+  if(!email||!senha){err.textContent='Preenche o email e a senha.';err.style.display='block';return;}
+  try{
+    const r=await callAuth({action:'login',email,senha});
+    if(!r.ok){err.textContent=r.error||'Email ou senha incorretos.';err.style.display='block';return;}
+    authToken=r.token;try{sessionStorage.setItem('vl_token',authToken);}catch(e){}
+    fecharGate();getDiagnostico();
+  }catch(e){err.textContent='Erro de conexão. Tenta novamente.';err.style.display='block';}
+}
+async function getDiagnostico(){const t1=document.getElementById('t1')?.value?.trim();if(!t1){alert('Por favor preenche pelo menos a primeira questão! 🌿');return;}const box=document.getElementById('diagnosticoBox'),loading=document.getElementById('diagnosticoLoading'),texto=document.getElementById('diagnosticoTexto'),acao=document.getElementById('diagnosticoAcao');box.style.display='block';loading.style.display='flex';texto.style.display='none';acao.style.display='none';box.scrollIntoView({behavior:'smooth',block:'center'});const prompt=`Analisa este Mapa do Momento Presente:\n1. O Momento: ${t1}\n2. O Sistema: ${document.getElementById('t2')?.value||'Não preenchido'}\n3. Pessoas: ${document.getElementById('t3a')?.value||''}\n3. Emoções: ${document.getElementById('t3b')?.value||''}\n4. Lealdade: ${document.getElementById('t4')?.value||''}\n5. Permissão: ${document.getElementById('t5a')?.value||''}\n6. Oculto: ${document.getElementById('t6')?.value||''}\n7. Próximo passo: ${document.getElementById('t7')?.value||''}\n\nCria um diagnóstico sistémico com: 🔍 O padrão que emerge, 💙 O que o teu sistema está pedindo, 🌱 Uma semente para cultivar. Em português do Brasil. Máximo 200 palavras.`;try{const data=await callChat(undefined, [{role:'user',content:prompt}], 512);loading.style.display='none';if(data.content?.[0]){texto.innerHTML=data.content[0].text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong style="color:var(--sage-lt)">$1</strong>');texto.style.display='block';acao.style.display='flex';}else{texto.innerHTML='Não foi possível gerar o diagnóstico. Tenta novamente! 🌿';texto.style.display='block';}}catch(e){loading.style.display='none';texto.innerHTML='Erro de conexão. 🌿';texto.style.display='block';}}
+
+  
+function saveTeia(){const fields=['t1','t2','t3a','t3b','t3c','t4','t5a','t5b','t6','t7','t8'];const data={};fields.forEach(f=>{data[f]=document.getElementById(f)?.value||'';});localStorage.setItem('teia_'+new Date().toISOString().split('T')[0],JSON.stringify(data));document.getElementById('teiaSuccess').style.display='block';setTimeout(()=>{document.getElementById('teiaSuccess').style.display='none';},3000);}
+  function escapeHtml(str){
+    return (str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  
+function printTeia(){
+    const perguntas = [
+      {id:'t1', num:'1 · O Momento', titulo:'Onde estou agora?'},
+      {id:'t2', num:'2 · O Sistema', titulo:'O que eu e meu sistema familiar temos a ver com isso?'},
+      {id:'t3a', num:'3 · Os Fios', titulo:'As pessoas envolvidas neste momento'},
+      {id:'t3b', num:'', titulo:'As emoções envolvidas'},
+      {id:'t3c', num:'', titulo:'O padrão que já se repetiu antes'},
+      {id:'t4', num:'4 · A Lealdade', titulo:'A quem ou ao quê estou sendo leal?'},
+      {id:'t5a', num:'5 · A Permissão', titulo:'O que quero obter ou realizar'},
+      {id:'t5b', num:'', titulo:'A quem precisaria deixar de ser leal para mudar'},
+      {id:'t6', num:'6 · O que está oculto', titulo:'O que ainda não estás a ver claramente?'},
+      {id:'t7', num:'7 · O Próximo Passo', titulo:'Qual é o teu próximo passo consciente?'},
+      {id:'t8', num:'8 · O Reflexo', titulo:'O que mudou depois de agires?'}
+    ];
+    let html = '<div style="font-family:Georgia,serif;max-width:700px;margin:0 auto;color:#2E2820;">';
+    html += '<h1 style="font-family:Georgia,serif;font-weight:400;font-size:1.6rem;margin-bottom:0.2rem;">✾ Mapa do Momento Presente</h1>';
+    html += `<p style="color:#6B5D52;margin-bottom:1.6rem;font-size:0.82rem;">Viva Livre Terapias · ${new Date().toLocaleDateString('pt-PT')}</p>`;
+
+    const diagTexto = document.getElementById('diagnosticoTexto');
+    if (diagTexto && diagTexto.style.display === 'block' && diagTexto.innerHTML.trim()) {
+      html += '<div style="background:#F5EFE6;border-radius:0.8rem;padding:1.2rem 1.4rem;margin-bottom:1.8rem;page-break-inside:avoid;">';
+      html += '<div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:#4F7A52;margin-bottom:0.5rem;">✾ Diagnóstico Sistémico</div>';
+      html += `<div style="line-height:1.7;font-size:0.9rem;">${diagTexto.innerHTML}</div>`;
+      html += '</div>';
+    }
+
+    perguntas.forEach(p => {
+      const val = document.getElementById(p.id)?.value?.trim();
+      if (!val) return;
+      html += '<div style="margin-bottom:1.3rem;page-break-inside:avoid;">';
+      if (p.num) html += `<div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:#4F7A52;margin-bottom:0.2rem;">${escapeHtml(p.num)}</div>`;
+      html += `<div style="font-weight:600;margin-bottom:0.35rem;font-size:0.92rem;">${escapeHtml(p.titulo)}</div>`;
+      html += `<div style="white-space:pre-wrap;line-height:1.65;font-size:0.9rem;">${escapeHtml(val)}</div>`;
+      html += '</div>';
+    });
+    html += '</div>';
+    const sheet = document.getElementById('printSheet');
+    sheet.innerHTML = html;
+    window.print();
+  }
+  
+function clearTeia(){if(confirm('Tem certeza que quer limpar o exercício?')){['t1','t2','t3a','t3b','t3c','t4','t5a','t5b','t6','t7','t8'].forEach(f=>{const el=document.getElementById(f);if(el)el.value='';});}}
+// repõe o último exercício guardado neste dispositivo
+(function(){try{
+  const keys=Object.keys(localStorage).filter(k=>k.startsWith('teia_')).sort();
+  if(!keys.length)return;
+  const d=JSON.parse(localStorage.getItem(keys[keys.length-1]));
+  Object.keys(d).forEach(id=>{const el=document.getElementById(id);if(el&&d[id])el.value=d[id];});
+}catch(e){}})();
+</script>
+</body>
+</html>
