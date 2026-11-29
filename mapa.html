@@ -66,10 +66,11 @@ body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);min
           <div class="teia-final"><p>"Estou presente no meu momento.<br/><strong>Eu escolho caminhar com consciência.</strong>"</p></div>
           <div class="teia-actions">
             <button class="teia-btn primary" onclick="saveTeia()">✾ Guardar o meu exercício</button>
-            <button class="teia-btn primary" onclick="pedirDiagnostico()" style="background:linear-gradient(135deg,#2E2820,#4a3a2e);">🔒 Ver o meu diagnóstico (membros)</button>
+            <button class="teia-btn primary" onclick="pedirDiagnostico()" style="background:linear-gradient(135deg,#2E2820,#4a3a2e);">🔒 Ver o meu diagnóstico</button>
             <button class="teia-btn secondary" onclick="printTeia()">🖨️ Imprimir</button>
             <button class="teia-btn secondary" onclick="clearTeia()">↺ Novo exercício</button>
           </div>
+          <p style="text-align:center;font-size:.8rem;color:var(--text-lt);margin-top:.9rem;line-height:1.6;">O diagnóstico é exclusivo para membros (10 €/mês). <a href="#" onclick="abrirGate();return false;" style="color:var(--sage-dk);font-weight:500;">Já és membro? Entra aqui</a></p>
           <div class="teia-success" id="teiaSuccess">✅ Exercício guardado! Continue a sua jornada. 🌿</div>
           <div id="diagnosticoBox" style="display:none;margin-top:1.5rem;">
             <div style="background:linear-gradient(135deg,#2E2820,#3d3028);border-radius:1.5rem;padding:2rem;color:white;position:relative;overflow:hidden;">
@@ -113,10 +114,15 @@ async function callAuth(body){
   const res=await fetch(`${EDGE_BASE}/auth`,{method:'POST',headers,body:JSON.stringify(body)});
   return res.json();
 }
+const PAY_URL='https://pay.hotmart.com/L108265359X';
+function abrirGate(){document.getElementById('gate').classList.add('on');}
 function pedirDiagnostico(){
   if(!document.getElementById('t1')?.value?.trim()){alert('Por favor preenche pelo menos a primeira questão! 🌿');return;}
   if(authToken){getDiagnostico();return;}
-  document.getElementById('gate').classList.add('on');
+  // guarda o exercício em silêncio para não se perder e segue para o pagamento
+  try{const ids=['t1','t2','t3a','t3b','t3c','t4','t5a','t5b','t6','t7','t8'],d={};ids.forEach(i=>{d[i]=document.getElementById(i)?.value||'';});localStorage.setItem('teia_'+new Date().toISOString().split('T')[0],JSON.stringify(d));}catch(e){}
+  const w=window.open(PAY_URL,'_blank');
+  if(!w){location.href=PAY_URL;}
 }
 function fecharGate(){document.getElementById('gate').classList.remove('on');}
 async function entrarGate(){
