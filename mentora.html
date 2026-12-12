@@ -104,6 +104,21 @@
     .mesa-saved small { color: var(--text-lt); display: block; font-size: .68rem; }
     .mesa-aviso { background: rgba(201,169,110,.14); border: 1px solid rgba(201,169,110,.45); border-radius: 1rem; padding: .9rem 1.1rem; font-size: .76rem; line-height: 1.6; color: var(--text-lt); margin-bottom: 1rem; }
     @media (max-width: 900px) { .mesa-layout { grid-template-columns: 1fr; } .mesa-ctrls { grid-template-columns: 1fr; } }
+    .mesa-passos { margin-bottom: 1rem; }
+    .mesa-passos .mesa-steps li { font-size: .86rem; }
+    .mesa-steps textarea { display: block; width: 100%; margin-top: .55rem; font-family: 'Jost', sans-serif; font-size: .85rem; padding: .6rem .8rem; border: 1.5px solid var(--sage-lt); border-radius: .8rem; background: #fff; color: var(--text); outline: none; resize: vertical; min-height: 56px; }
+    .mesa-steps textarea:focus { border-color: var(--sage-dk); }
+    .mesa-balao { position: absolute; width: 252px; background: var(--white); border: 1.5px solid var(--sage); border-radius: 1rem; padding: .8rem .9rem; box-shadow: 0 10px 28px rgba(46,40,32,.22); z-index: 5; }
+    .mesa-balao::after { content: ''; position: absolute; left: var(--tx, 50%); width: 14px; height: 14px; background: var(--white); border: 1.5px solid var(--sage); transform: rotate(45deg); }
+    .mesa-balao.acima::after { bottom: -8px; border-top: none; border-left: none; }
+    .mesa-balao.abaixo::after { top: -8px; border-bottom: none; border-right: none; }
+    .mesa-balao .mb-t { font-size: .78rem; font-weight: 500; color: var(--sage-dk); margin-bottom: .45rem; }
+    .mesa-balao textarea { width: 100%; font-family: 'Jost', sans-serif; font-size: .82rem; padding: .5rem .6rem; border: 1.5px solid var(--sand); border-radius: .7rem; background: var(--cream); color: var(--text); outline: none; resize: none; margin-bottom: .5rem; }
+    .mesa-balao textarea:focus { border-color: var(--sage); }
+    .mesa-balao .mb-r { text-align: right; }
+    .mesa-pop { position: absolute; left: 0; top: calc(100% + .5rem); width: min(340px, 100%); background: var(--white); border: 1.5px solid var(--gold); border-radius: 1rem; padding: .9rem 1rem; box-shadow: 0 10px 28px rgba(46,40,32,.2); z-index: 20; font-size: .8rem; line-height: 1.55; color: var(--text-lt); }
+    .mesa-pop strong { color: var(--text); }
+    .mesa-pop p { margin: .4rem 0 .7rem; font-weight: 300; }
     .sidebar-footer { padding: 1.2rem 1.8rem; border-top: 1px solid rgba(253,250,246,0.08); }
     .logout-btn { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: rgba(253,250,246,0.35); cursor: pointer; background: none; border: none; font-family: 'Jost', sans-serif; transition: color .3s; padding: 0; }
     .logout-btn:hover { color: rgba(253,250,246,0.7); }
@@ -232,7 +247,7 @@
       <a href="https://go.hotmart.com/L108265359X" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(135deg,#9A7A56,#C4A882);color:#fff;text-decoration:none;padding:.7rem 1.1rem;border-radius:2rem;font-size:.8rem;font-weight:500;white-space:nowrap;">🌿 Quero ser membro · 10 €/mês</a>
     </div>
 
-    <div style="display:flex;gap:0;margin-bottom:1.5rem;background:rgba(255,255,255,0.06);border-radius:0.8rem;padding:0.3rem;">
+    <div style="display:none;gap:0;margin-bottom:1.5rem;background:rgba(255,255,255,0.06);border-radius:0.8rem;padding:0.3rem;">
       <button id="tabLogin" onclick="switchTab('login')" style="flex:1;padding:0.6rem;border:none;border-radius:0.6rem;background:rgba(79,122,82,0.8);color:white;font-family:'Jost',sans-serif;font-size:0.82rem;cursor:pointer;transition:all .3s;">Entrar</button>
       <button id="tabRegisto" onclick="switchTab('registo')" style="flex:1;padding:0.6rem;border:none;border-radius:0.6rem;background:none;color:rgba(255,255,255,0.5);font-family:'Jost',sans-serif;font-size:0.82rem;cursor:pointer;transition:all .3s;">Criar conta</button>
     </div>
@@ -355,31 +370,55 @@
           <h3>Mesa <em>Sistémica</em></h3>
           <p>Monta o teu sistema em cima da mesa, olha para ele de fora e de dentro, e guarda o que descobrires.</p>
         </div>
+
+        <div class="mesa-card mesa-passos">
+          <h4>Passo a passo</h4>
+          <ol class="mesa-steps">
+            <li><strong>Monta</strong>Escreve aqui o tema a ser trabalhado neste exercício sistémico.
+              <textarea id="mesaTema" rows="2" placeholder="Ex.: A minha relação com o dinheiro, o meu lugar na família…" oninput="mesa.setTema(this.value)"></textarea>
+            </li>
+            <li><strong>Observa</strong>Põe na mesa quem e o que faz parte do tema. Ao colocares cada figura, abre-se um balão: escreve nele o que sentes em relação a ela. Depois roda a mesa e vê por cada lugar.</li>
+            <li><strong>Move</strong>Se sentires que algo pede outro lugar, muda a figura. Arrasta a ponta da seta para dirigir o olhar e liga as figuras para mostrar a intensidade da relação.</li>
+            <li><strong>Encerra</strong>O teu conteúdo já estará descrito logo abaixo, no campo "O que notei". Depois de encerrares o exercício, clica no botão <em>"Refletir com a Mentora"</em>.</li>
+          </ol>
+        </div>
+
         <div class="mesa-aviso">🌿 Esta mesa é uma <strong>ferramenta de autoconhecimento e reflexão</strong>. Não substitui acompanhamento terapêutico nem faz diagnósticos. Se surgirem emoções muito fortes, pára, respira fundo e, se precisares, fala com a Mônica ou com um profissional.</div>
+
         <div class="mesa-layout">
           <div class="mesa-main">
-            <div class="mesa-stage">
+            <div class="mesa-stage" id="mesaStage">
               <canvas id="mesaCanvas"></canvas>
               <div class="mesa-hint" id="mesaHint">Escolhe um modelo ou adiciona figuras. Arrasta as figuras; arrasta o fundo para rodar a mesa.</div>
+              <div class="mesa-balao" id="mesaBalao" style="display:none;">
+                <div class="mb-t" id="mbT"></div>
+                <textarea id="mbTxt" rows="3" placeholder="Escreve aqui o que sentes em relação a esta figura…" oninput="mesa.notaInput(this.value)"></textarea>
+                <div class="mb-r"><button class="mesa-btn primary" onclick="mesa.closeBalao()">Guardar</button></div>
+              </div>
             </div>
             <div class="mesa-ctrls">
               <div><label for="mesaTheta">Rodar a mesa</label><input type="range" id="mesaTheta" min="0" max="360" value="0" oninput="mesa.setTheta(this.value)"></div>
               <div><label for="mesaPhi">Inclinação (de lado ↔ de cima)</label><input type="range" id="mesaPhi" min="25" max="90" value="60" oninput="mesa.setPhi(this.value)"></div>
             </div>
-            <div class="mesa-row" style="margin-bottom:1rem;">
+            <div class="mesa-row" style="margin-bottom:1rem;position:relative;">
               <button class="mesa-btn" onclick="mesa.resetView()">↺ Vista normal</button>
               <button class="mesa-btn" id="mesaLinkBtn" onclick="mesa.toggleLink()">🔗 Ligar duas figuras</button>
               <button class="mesa-btn danger" onclick="mesa.clearAll()">🧹 Limpar mesa</button>
+              <div class="mesa-pop" id="mesaPop" style="display:none;">
+                <strong>🔗 Como ligar as figuras</strong>
+                <p>Clica aqui e liga uma figura à outra: clica numa e depois na outra. Este gesto serve para mostrar a <strong>intensidade da relação</strong>: cada vez que repetires a ligação, a linha fica mais forte (fina, média, forte). À quarta vez a ligação é retirada.</p>
+                <div class="mesa-row"><button class="mesa-btn primary" onclick="mesa.startLink()">Entendi, vamos ligar</button><button class="mesa-btn" onclick="mesa.closePop()">Fechar</button></div>
+              </div>
             </div>
             <div class="mesa-card mesa-sel" id="mesaSel" style="display:none;">
               <h4 id="mesaSelTitulo">Figura escolhida</h4>
               <input type="text" id="mesaNome" maxlength="30" oninput="mesa.rename(this.value)" placeholder="Nome da figura">
-              <label style="font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-lt);">Olha para…</label>
-              <select id="mesaOlhar" onchange="mesa.lookAt(this.value)"></select>
+              <div class="mesa-sub">Para dirigir o olhar, arrasta com o rato (ou o dedo) a bolinha na ponta da seta, no chão da mesa.</div>
               <div class="mesa-row">
+                <button class="mesa-btn primary" onclick="mesa.editNota()">✎ O que sinto</button>
                 <button class="mesa-btn" onclick="mesa.turn(-15)">⟲ Virar</button>
                 <button class="mesa-btn" onclick="mesa.turn(15)">Virar ⟳</button>
-                <button class="mesa-btn primary" onclick="mesa.viewFrom()">👁 Ver por este lugar</button>
+                <button class="mesa-btn" onclick="mesa.viewFrom()">👁 Ver por este lugar</button>
                 <button class="mesa-btn danger" onclick="mesa.remove()">🗑 Remover</button>
               </div>
             </div>
@@ -406,17 +445,8 @@
               </div>
             </div>
             <div class="mesa-card">
-              <h4>Passo a passo</h4>
-              <ol class="mesa-steps">
-                <li><strong>Monta</strong>Escolhe uma pergunta tua e coloca na mesa quem e o que faz parte dela.</li>
-                <li><strong>Observa</strong>Roda a mesa, muda a inclinação e vê por cada lugar. Quem está longe? Quem está sozinho(a)? Para onde olha cada um?</li>
-                <li><strong>Move</strong>Se sentires que algo pede outro lugar, muda a figura e repara no que muda dentro de ti.</li>
-                <li><strong>Encerra</strong>Escreve o que notaste, guarda a mesa e dá um momento de silêncio e respiração.</li>
-              </ol>
-            </div>
-            <div class="mesa-card">
               <h4>O que notei</h4>
-              <textarea id="mesaNotas" placeholder="Escreve aqui o que sentiste e descobriste..." oninput="mesa.setNotas(this.value)"></textarea>
+              <textarea id="mesaNotas" placeholder="O que escreveres nos balões aparece aqui automaticamente. Podes escrever mais..." oninput="mesa.setNotas(this.value)"></textarea>
               <div class="mesa-row">
                 <button class="mesa-btn primary" onclick="mesa.mentora()">💬 Refletir com a Mentora</button>
               </div>
@@ -1449,6 +1479,7 @@
   }
 
 
+
   // ── MESA SISTÉMICA (pseudo-3D em canvas, sem dependências) ──
   const mesa = (function () {
     const TIPOS = {
@@ -1472,10 +1503,13 @@
       outro:    { n: 'Outro',              e: '✨', c: '#6B5D52' }
     };
     const KEY = 'vl_mesas_v1';
-    const S = { figs: [], links: [], sel: null, theta: 0, phi: 60 * Math.PI / 180, linkMode: false, linkFrom: null, notas: '' };
-    let uid = 1, cv = null, ctx = null, W = 0, H = 0, R = 0, cx = 0, cy = 0, drag = null, ready = false;
+    const ARROW = 0.25;                       // comprimento da seta (em unidades da mesa)
+    const NIVEL = { 1: 'fraca', 2: 'média', 3: 'forte' };
+    const S = { figs: [], links: [], sel: null, theta: 0, phi: 60 * Math.PI / 180, linkMode: false, linkFrom: null, notas: '', tema: '', _temaLine: '' };
+    let uid = 1, cv = null, ctx = null, W = 0, H = 0, R = 0, cx = 0, cy = 0, drag = null, ready = false, balaoId = null;
 
     const sp = () => Math.sin(S.phi), cp = () => Math.cos(S.phi);
+    const $ = id => document.getElementById(id);
     function proj(x, y) {
       const c = Math.cos(S.theta), s = Math.sin(S.theta);
       const rx = x * c - y * s, ry = x * s + y * c;
@@ -1511,24 +1545,19 @@
 
     function drawTable() {
       const s = sp(), th = R * 0.07 * cp() + 3;
-      // borda (espessura)
       ell(cx, cy + th, R * 1.03, R * 1.03 * s); ctx.fillStyle = '#6E5233'; ctx.fill();
       ell(cx, cy, R * 1.03, R * 1.03 * s); ctx.fillStyle = '#8A6A45'; ctx.fill();
-      // tampo
       const g = ctx.createRadialGradient(cx, cy - R * s * 0.2, R * 0.1, cx, cy, R);
       g.addColorStop(0, '#F4ECDD'); g.addColorStop(1, '#DCCDB2');
       ell(cx, cy, R, R * s); ctx.fillStyle = g; ctx.fill();
-      // anéis
       ctx.strokeStyle = 'rgba(154,122,86,.35)'; ctx.lineWidth = 1.2;
       [0.33, 0.66].forEach(k => { ell(cx, cy, R * k, R * k * s); ctx.stroke(); });
-      // marcas de rotação
       for (let i = 0; i < 24; i++) {
         const a = i * Math.PI / 12, big = i % 6 === 0;
         const p1 = proj(Math.cos(a) * 0.93, Math.sin(a) * 0.93), p2 = proj(Math.cos(a) * (big ? 0.84 : 0.88), Math.sin(a) * (big ? 0.84 : 0.88));
         ctx.strokeStyle = (i === 6) ? '#C9A96E' : 'rgba(110,82,51,.55)'; ctx.lineWidth = (i === 6) ? 3 : (big ? 2 : 1);
         ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
       }
-      // centro
       ell(cx, cy, 3, 3 * s); ctx.fillStyle = 'rgba(154,122,86,.7)'; ctx.fill();
     }
 
@@ -1536,46 +1565,46 @@
       const p = proj(f.x, f.y), rb = R * 0.075, Hf = R * 0.26 * cp();
       return { p, rb, Hf, hr: rb * 0.95, hy: p.y - Hf - rb * 0.55 };
     }
+    function tipOf(f) { return proj(f.x + Math.cos(f.a) * ARROW, f.y + Math.sin(f.a) * ARROW); }
 
-    function drawFig(f, labels) {
+    // modo: 'corpo' | 'rotulo' | 'ponta'
+    function drawFig(f, modo) {
       const t = TIPOS[f.tipo] || TIPOS.outro, G = figGeom(f), p = G.p, rb = G.rb, s = sp();
-      if (labels) {
+      if (modo === 'rotulo') {
         ctx.font = '600 12px Jost, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        const txt = f.nome, ty = p.y + rb * 1.25 * s + 13, tw = ctx.measureText(txt).width + 12;
+        const txt = f.nome + (f.nota ? ' ✎' : ''), ty = p.y + rb * 1.25 * s + 13, tw = ctx.measureText(txt).width + 12;
         ctx.fillStyle = 'rgba(253,250,246,.92)';
         ctx.beginPath(); ctx.roundRect ? ctx.roundRect(p.x - tw / 2, ty - 9, tw, 18, 9) : ctx.rect(p.x - tw / 2, ty - 9, tw, 18); ctx.fill();
         ctx.fillStyle = '#2E2820'; ctx.fillText(txt, p.x, ty);
         return;
       }
-      // sombra
+      if (modo === 'ponta') {
+        const tip = tipOf(f), ativo = S.sel === f.id;
+        ctx.beginPath(); ctx.arc(tip.x, tip.y, ativo ? 8 : 6, 0, Math.PI * 2);
+        ctx.fillStyle = ativo ? '#C9A96E' : t.c; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+        return;
+      }
       ell(p.x + 2, p.y + 2, rb * 1.3, rb * 1.3 * s); ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fill();
       // seta no chão (direção do olhar)
-      const tip = proj(f.x + Math.cos(f.a) * 0.19, f.y + Math.sin(f.a) * 0.19);
+      const tip = tipOf(f);
       const vx = tip.x - p.x, vy = tip.y - p.y, L = Math.hypot(vx, vy) || 1, ux = vx / L, uy = vy / L;
       ctx.strokeStyle = t.c; ctx.fillStyle = t.c; ctx.lineWidth = 3; ctx.globalAlpha = .85;
-      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tip.x, tip.y); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(tip.x + ux * 7, tip.y + uy * 7); ctx.lineTo(tip.x - uy * 5, tip.y + ux * 5); ctx.lineTo(tip.x + uy * 5, tip.y - ux * 5); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tip.x - ux * 6, tip.y - uy * 6); ctx.stroke();
       ctx.globalAlpha = 1;
-      // seleção
       if (S.sel === f.id || S.linkFrom === f.id) {
         ell(p.x, p.y, rb * 1.9, rb * 1.9 * s); ctx.strokeStyle = S.linkFrom === f.id ? '#C9A96E' : '#4F7A52'; ctx.lineWidth = 3; ctx.stroke();
       }
-      // base
       ell(p.x, p.y, rb * 1.05, rb * 1.05 * s); ctx.fillStyle = shade(t.c, -30); ctx.fill();
-      // corpo
       const top = p.y - G.Hf, bw = rb, tw = rb * 0.62;
       const bg = ctx.createLinearGradient(p.x - bw, 0, p.x + bw, 0);
       bg.addColorStop(0, shade(t.c, 35)); bg.addColorStop(1, shade(t.c, -25));
       ctx.beginPath(); ctx.moveTo(p.x - bw, p.y); ctx.quadraticCurveTo(p.x - bw * 0.95, top + G.Hf * 0.4, p.x - tw, top);
       ctx.lineTo(p.x + tw, top); ctx.quadraticCurveTo(p.x + bw * 0.95, top + G.Hf * 0.4, p.x + bw, p.y);
       ctx.ellipse(p.x, p.y, bw, bw * s, 0, 0, Math.PI, false); ctx.closePath(); ctx.fillStyle = bg; ctx.fill();
-      // cabeça
       ctx.beginPath(); ctx.arc(p.x, G.hy, G.hr, 0, Math.PI * 2); ctx.fillStyle = '#FBF3E6'; ctx.fill(); ctx.strokeStyle = t.c; ctx.lineWidth = 2.5; ctx.stroke();
       ctx.font = Math.round(G.hr * 1.25) + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = '#000'; ctx.fillText(t.e, p.x, G.hy + 1);
-      // nariz (olhar)
-      const fa = f.a + S.theta, fx = Math.cos(fa), fy = Math.sin(fa) * s;
-      const fl = Math.hypot(fx, fy) || 1;
+      const fa = f.a + S.theta, fx = Math.cos(fa), fy = Math.sin(fa) * s, fl = Math.hypot(fx, fy) || 1;
       ctx.beginPath(); ctx.arc(p.x + fx / fl * G.hr * 1.02, G.hy + fy / fl * G.hr * 1.02, 3.6, 0, Math.PI * 2); ctx.fillStyle = '#2E2820'; ctx.fill();
     }
 
@@ -1583,19 +1612,18 @@
       if (!ctx || !W) return;
       ctx.clearRect(0, 0, W, H);
       drawTable();
-      // ligações
-      ctx.setLineDash([7, 5]); ctx.strokeStyle = '#B08A45'; ctx.lineWidth = 2.2;
       S.links.forEach(l => {
         const a = S.figs.find(f => f.id === l[0]), b = S.figs.find(f => f.id === l[1]); if (!a || !b) return;
-        const pa = proj(a.x, a.y), pb = proj(b.x, b.y);
+        const lv = l[2] || 1, pa = proj(a.x, a.y), pb = proj(b.x, b.y);
+        ctx.setLineDash(lv === 1 ? [7, 5] : []); ctx.strokeStyle = ['', '#C9A96E', '#B08A45', '#8A4F1E'][lv]; ctx.lineWidth = [0, 2.2, 4.5, 7.5][lv]; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
       });
-      ctx.setLineDash([]);
+      ctx.setLineDash([]); ctx.lineCap = 'butt';
       const order = S.figs.slice().sort((a, b) => proj(a.x, a.y).d - proj(b.x, b.y).d);
-      order.forEach(f => drawFig(f, false));
-      order.forEach(f => drawFig(f, true));
-      const hint = document.getElementById('mesaHint');
-      if (hint) hint.style.display = S.figs.length ? 'none' : 'block';
+      order.forEach(f => drawFig(f, 'corpo'));
+      order.forEach(f => drawFig(f, 'rotulo'));
+      order.forEach(f => drawFig(f, 'ponta'));
+      const hint = $('mesaHint'); if (hint) hint.style.display = S.figs.length ? 'none' : 'block';
     }
 
     function hit(px, py) {
@@ -1606,44 +1634,99 @@
       }
       return null;
     }
+    function hitPonta(px, py) {
+      for (const f of S.figs.slice().reverse()) { const t = tipOf(f); if (Math.hypot(px - t.x, py - t.y) < 16) return f; }
+      return null;
+    }
     function pos(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) }; }
 
+    // ── notas: sincroniza balões e tema com o campo "O que notei" ──
+    function setLine(obj, key, line, topo) {
+      const ta = $('mesaNotas'); let t = ta.value; const old = obj[key];
+      if (old && t.indexOf(old) >= 0) {
+        t = line ? t.replace(old, () => line) : t.replace(old + '\n', '').replace(old, '');
+      } else if (line) {
+        t = topo ? (line + (t ? '\n' + t : '')) : (t ? (t.endsWith('\n') ? t + line : t + '\n' + line) : line);
+      }
+      obj[key] = line || ''; ta.value = t.replace(/^\n+/, ''); S.notas = ta.value;
+    }
+    function fazLinhaFig(f) { return f.nota && f.nota.trim() ? '• ' + f.nome + ': ' + f.nota.trim().replace(/\s*\n\s*/g, ' ') : ''; }
+    function syncFig(f) { setLine(f, '_line', fazLinhaFig(f), false); }
+
+    function openBalao(f) {
+      if (!f || !W) return;
+      balaoId = f.id; S.sel = f.id;
+      const b = $('mesaBalao'), G = figGeom(f), bw = 252, bh = 150;
+      $('mbT').textContent = '💭 O que sinto em relação a ' + f.nome + '?';
+      $('mbTxt').value = f.nota || '';
+      b.style.display = 'block';
+      const acima = (G.hy - G.hr * 1.5 - bh - 14) > 4;
+      const left = Math.max(6, Math.min(W - bw - 6, G.p.x - bw / 2));
+      b.style.left = left + 'px';
+      b.style.top = (acima ? G.hy - G.hr * 1.5 - bh - 12 : G.p.y + 40) + 'px';
+      b.style.setProperty('--tx', Math.max(14, Math.min(bw - 28, G.p.x - left - 7)) + 'px');
+      b.classList.toggle('acima', acima); b.classList.toggle('abaixo', !acima);
+      renderSel(); draw();
+      setTimeout(() => { try { $('mbTxt').focus({ preventScroll: true }); } catch (e) { $('mbTxt').focus(); } }, 30);
+    }
+    function closeBalao() {
+      const b = $('mesaBalao'); if (b) b.style.display = 'none';
+      balaoId = null; draw();
+    }
+
     function onDown(e) {
-      const q = pos(e), f = hit(q.x, q.y);
-      cv.setPointerCapture(e.pointerId);
+      const q = pos(e);
+      if (balaoId) closeBalao();
       if (S.linkMode) {
+        const f = hit(q.x, q.y);
         if (f) {
           if (!S.linkFrom) S.linkFrom = f.id;
           else if (S.linkFrom !== f.id) {
             const i = S.links.findIndex(l => (l[0] === S.linkFrom && l[1] === f.id) || (l[1] === S.linkFrom && l[0] === f.id));
-            if (i >= 0) S.links.splice(i, 1); else S.links.push([S.linkFrom, f.id]);
-            S.linkFrom = null; setLinkMode(false);
+            if (i >= 0) { S.links[i][2] = (S.links[i][2] || 1) + 1; if (S.links[i][2] > 3) S.links.splice(i, 1); }
+            else S.links.push([S.linkFrom, f.id, 1]);
+            S.linkFrom = null;
           }
           draw();
         }
         return;
       }
+      cv.setPointerCapture(e.pointerId);
+      const pf = hitPonta(q.x, q.y);
+      if (pf) { S.sel = pf.id; drag = { t: 'seta', f: pf }; cv.classList.add('dragging'); renderSel(); draw(); return; }
+      const f = hit(q.x, q.y);
       if (f) {
         S.sel = f.id; const G = figGeom(f);
-        drag = { t: 'fig', f, ox: q.x - G.p.x, oy: q.y - G.p.y };
+        drag = { t: 'fig', f, ox: q.x - G.p.x, oy: q.y - G.p.y, sx: q.x, sy: q.y, mov: false };
       } else {
         S.sel = null; drag = { t: 'rot', sx: q.x, st: S.theta };
       }
       cv.classList.add('dragging'); renderSel(); draw();
     }
     function onMove(e) {
-      if (!drag) return;
       const q = pos(e);
+      if (!drag) {
+        if (!S.linkMode) cv.style.cursor = hitPonta(q.x, q.y) ? 'crosshair' : (hit(q.x, q.y) ? 'pointer' : 'grab');
+        else cv.style.cursor = hit(q.x, q.y) ? 'pointer' : 'default';
+        return;
+      }
       if (drag.t === 'fig') {
+        if (Math.hypot(q.x - drag.sx, q.y - drag.sy) > 5) drag.mov = true;
+        if (!drag.mov) return;
         const u = unproj(q.x - drag.ox, q.y - drag.oy), r = Math.hypot(u.x, u.y), k = r > 0.94 ? 0.94 / r : 1;
         drag.f.x = u.x * k; drag.f.y = u.y * k;
+      } else if (drag.t === 'seta') {
+        const u = unproj(q.x, q.y); drag.f.a = Math.atan2(u.y - drag.f.y, u.x - drag.f.x);
       } else {
         S.theta = drag.st + (q.x - drag.sx) * 0.01;
-        const deg = ((S.theta * 180 / Math.PI) % 360 + 360) % 360; document.getElementById('mesaTheta').value = Math.round(deg);
+        $('mesaTheta').value = Math.round(((S.theta * 180 / Math.PI) % 360 + 360) % 360);
       }
       draw();
     }
-    function onUp() { drag = null; if (cv) cv.classList.remove('dragging'); }
+    function onUp() {
+      if (drag && drag.t === 'fig' && !drag.mov) openBalao(drag.f);   // toque sem arrastar abre o balão
+      drag = null; if (cv) cv.classList.remove('dragging');
+    }
 
     function faceTo(f, tx, ty) { f.a = Math.atan2(ty - f.y, tx - f.x); }
     function nomeUnico(base) {
@@ -1651,7 +1734,6 @@
       let i = 2; while (usados.includes(base + ' ' + i)) i++; return base + ' ' + i;
     }
     function addFig(tipo, nome, x, y, a) {
-      const n = S.figs.length;
       if (x === undefined) {
         let best = null, bestD = -1;
         [0.62, 0.78, 0.42, 0.88, 0.22].forEach(r => {
@@ -1664,25 +1746,21 @@
         });
         x = best.x; y = best.y;
       }
-      const f = { id: uid++, tipo, nome: nomeUnico(nome || (TIPOS[tipo] || TIPOS.outro).n), x, y, a: 0 };
+      const f = { id: uid++, tipo, nome: nomeUnico(nome || (TIPOS[tipo] || TIPOS.outro).n), x, y, a: 0, nota: '', _line: '' };
       if (a === undefined) faceTo(f, 0, 0); else f.a = a;
       S.figs.push(f); return f;
     }
 
     function renderFigs() {
-      document.getElementById('mesaFigs').innerHTML = Object.keys(TIPOS).map(k =>
+      $('mesaFigs').innerHTML = Object.keys(TIPOS).map(k =>
         '<button class="mesa-fig" onclick="mesa.add(\'' + k + '\')"><span>' + TIPOS[k].e + '</span>' + TIPOS[k].n + '</button>').join('');
     }
     function renderSel() {
-      const box = document.getElementById('mesaSel'), f = S.figs.find(x => x.id === S.sel);
+      const box = $('mesaSel'), f = S.figs.find(x => x.id === S.sel);
       if (!f) { box.style.display = 'none'; return; }
       box.style.display = 'block';
-      document.getElementById('mesaSelTitulo').textContent = (TIPOS[f.tipo] || TIPOS.outro).e + ' ' + f.nome;
-      const inp = document.getElementById('mesaNome'); if (document.activeElement !== inp) inp.value = f.nome;
-      const sel = document.getElementById('mesaOlhar');
-      const alvo = lookingAt(f);
-      sel.innerHTML = '<option value="c"' + (alvo === 'c' ? ' selected' : '') + '>o centro da mesa</option>' +
-        S.figs.filter(o => o.id !== f.id).map(o => '<option value="' + o.id + '"' + (alvo === o.id ? ' selected' : '') + '>' + o.nome + '</option>').join('');
+      $('mesaSelTitulo').textContent = (TIPOS[f.tipo] || TIPOS.outro).e + ' ' + f.nome;
+      const inp = $('mesaNome'); if (document.activeElement !== inp) inp.value = f.nome;
     }
     function lookingAt(f) {
       let best = null, bd = 0.42;
@@ -1693,26 +1771,26 @@
       });
       return best;
     }
-
     function setLinkMode(on) {
       S.linkMode = on; if (!on) S.linkFrom = null;
-      const b = document.getElementById('mesaLinkBtn'); if (b) b.classList.toggle('on', on);
-      const h = document.getElementById('mesaHint');
-      if (on && h && !S.figs.length) h.style.display = 'block';
+      const b = $('mesaLinkBtn'); if (b) { b.classList.toggle('on', on); b.textContent = on ? '✅ Terminar de ligar' : '🔗 Ligar duas figuras'; }
+      if (cv) cv.style.cursor = on ? 'default' : 'grab';
     }
 
-    function snapshot() { return JSON.parse(JSON.stringify({ figs: S.figs, links: S.links, theta: S.theta, phi: S.phi, notas: S.notas })); }
+    function snapshot() { return JSON.parse(JSON.stringify({ figs: S.figs, links: S.links, theta: S.theta, phi: S.phi, notas: S.notas, tema: S.tema, _temaLine: S._temaLine })); }
     function loadState(d) {
+      closeBalao(); setLinkMode(false);
       S.figs = d.figs || []; S.links = d.links || []; S.theta = d.theta || 0; S.phi = d.phi || 60 * Math.PI / 180; S.notas = d.notas || ''; S.sel = null;
+      S.tema = d.tema || ''; S._temaLine = d._temaLine || '';
       uid = S.figs.reduce((m, f) => Math.max(m, f.id), 0) + 1;
-      document.getElementById('mesaNotas').value = S.notas;
-      document.getElementById('mesaTheta').value = Math.round(((S.theta * 180 / Math.PI) % 360 + 360) % 360);
-      document.getElementById('mesaPhi').value = Math.round(S.phi * 180 / Math.PI);
+      $('mesaNotas').value = S.notas; $('mesaTema').value = S.tema;
+      $('mesaTheta').value = Math.round(((S.theta * 180 / Math.PI) % 360 + 360) % 360);
+      $('mesaPhi').value = Math.round(S.phi * 180 / Math.PI);
       layout(); renderSel(); draw();
     }
     function store() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
     function renderSaved() {
-      const list = store(), box = document.getElementById('mesaSaved');
+      const list = store(), box = $('mesaSaved');
       box.innerHTML = list.length ? list.map((m, i) =>
         '<div class="mesa-saved"><div>' + m.nome.replace(/</g, '&lt;') + '<small>' + m.data + ' · ' + m.figs.length + ' figuras</small></div>' +
         '<div class="mesa-row"><button class="mesa-btn" onclick="mesa.load(' + i + ')">Abrir</button><button class="mesa-btn danger" onclick="mesa.del(' + i + ')">✕</button></div></div>').join('') : '';
@@ -1726,37 +1804,52 @@
       x.fillStyle = '#2E2820'; x.font = (22 * dpr) + 'px Georgia, serif'; x.textAlign = 'left'; x.textBaseline = 'middle';
       x.fillText('Mesa Sistémica · Viva Livre Terapias', 18 * dpr, 30 * dpr);
       x.fillStyle = '#6B5D52'; x.font = (13 * dpr) + 'px sans-serif';
-      x.fillText(new Date().toLocaleDateString('pt-PT') + (document.getElementById('mesaNomeMesa').value ? '  ·  ' + document.getElementById('mesaNomeMesa').value : ''), 18 * dpr, 52 * dpr);
+      x.fillText(new Date().toLocaleDateString('pt-PT') + (S.tema ? '  ·  ' + S.tema.slice(0, 70) : ''), 18 * dpr, 52 * dpr);
       x.drawImage(cv, 0, hd); return c;
     }
 
     return {
       init() {
         if (!ready) {
-          cv = document.getElementById('mesaCanvas'); ctx = cv.getContext('2d');
+          cv = $('mesaCanvas'); ctx = cv.getContext('2d');
           cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove);
           cv.addEventListener('pointerup', onUp); cv.addEventListener('pointercancel', onUp);
-          window.addEventListener('resize', () => { layout(); draw(); });
+          window.addEventListener('resize', () => { closeBalao(); layout(); draw(); });
+          document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeBalao(); mesa.closePop(); } });
           renderFigs(); renderSaved(); ready = true;
         }
         layout(); draw();
       },
-      add(tipo) { const f = addFig(tipo); S.sel = f.id; renderSel(); draw(); },
-      addLivre() { const i = document.getElementById('mesaLivre'), n = i.value.trim(); if (!n) return; const f = addFig('outro', n); i.value = ''; S.sel = f.id; renderSel(); draw(); },
-      setTheta(v) { S.theta = v * Math.PI / 180; draw(); },
-      setPhi(v) { S.phi = v * Math.PI / 180; layout(); draw(); },
-      resetView() { S.theta = 0; S.phi = 60 * Math.PI / 180; document.getElementById('mesaTheta').value = 0; document.getElementById('mesaPhi').value = 60; layout(); draw(); },
-      toggleLink() { if (S.figs.length < 2) { alert('Precisas de pelo menos duas figuras na mesa.'); return; } setLinkMode(!S.linkMode); draw(); },
-      rename(v) { const f = S.figs.find(x => x.id === S.sel); if (!f) return; f.nome = v || (TIPOS[f.tipo] || TIPOS.outro).n; document.getElementById('mesaSelTitulo').textContent = (TIPOS[f.tipo] || TIPOS.outro).e + ' ' + f.nome; draw(); },
-      lookAt(v) { const f = S.figs.find(x => x.id === S.sel); if (!f) return; if (v === 'c') faceTo(f, 0, 0); else { const o = S.figs.find(x => String(x.id) === String(v)); if (o) faceTo(f, o.x, o.y); } draw(); },
-      turn(deg) { const f = S.figs.find(x => x.id === S.sel); if (!f) return; f.a += deg * Math.PI / 180; renderSel(); draw(); },
-      viewFrom() { const f = S.figs.find(x => x.id === S.sel); if (!f) return; S.theta = -Math.PI / 2 - f.a; document.getElementById('mesaTheta').value = Math.round(((S.theta * 180 / Math.PI) % 360 + 360) % 360); draw(); },
-      remove() { S.figs = S.figs.filter(f => f.id !== S.sel); S.links = S.links.filter(l => l[0] !== S.sel && l[1] !== S.sel); S.sel = null; renderSel(); draw(); },
-      clearAll() { if (S.figs.length && !confirm('Limpar a mesa? O que não guardaste perde-se.')) return; S.figs = []; S.links = []; S.sel = null; S.notas = ''; document.getElementById('mesaNotas').value = ''; setLinkMode(false); renderSel(); draw(); },
+      add(tipo) { const f = addFig(tipo); S.sel = f.id; draw(); openBalao(f); },
+      addLivre() { const i = $('mesaLivre'), n = i.value.trim(); if (!n) return; const f = addFig('outro', n); i.value = ''; S.sel = f.id; draw(); openBalao(f); },
+      setTheta(v) { closeBalao(); S.theta = v * Math.PI / 180; draw(); },
+      setPhi(v) { closeBalao(); S.phi = v * Math.PI / 180; layout(); draw(); },
+      resetView() { closeBalao(); S.theta = 0; S.phi = 60 * Math.PI / 180; $('mesaTheta').value = 0; $('mesaPhi').value = 60; layout(); draw(); },
+      toggleLink() {
+        if (S.linkMode) { setLinkMode(false); draw(); return; }
+        if (S.figs.length < 2) { alert('Precisas de pelo menos duas figuras na mesa.'); return; }
+        $('mesaPop').style.display = 'block';
+      },
+      startLink() { $('mesaPop').style.display = 'none'; closeBalao(); setLinkMode(true); draw(); },
+      closePop() { const p = $('mesaPop'); if (p) p.style.display = 'none'; },
+      rename(v) { const f = S.figs.find(x => x.id === S.sel); if (!f) return; f.nome = v || (TIPOS[f.tipo] || TIPOS.outro).n; $('mesaSelTitulo').textContent = (TIPOS[f.tipo] || TIPOS.outro).e + ' ' + f.nome; if (f.nota) syncFig(f); draw(); },
+      turn(deg) { const f = S.figs.find(x => x.id === S.sel); if (!f) return; f.a += deg * Math.PI / 180; draw(); },
+      viewFrom() { const f = S.figs.find(x => x.id === S.sel); if (!f) return; closeBalao(); S.theta = -Math.PI / 2 - f.a; $('mesaTheta').value = Math.round(((S.theta * 180 / Math.PI) % 360 + 360) % 360); draw(); },
+      editNota() { const f = S.figs.find(x => x.id === S.sel); if (f) openBalao(f); },
+      notaInput(v) { const f = S.figs.find(x => x.id === balaoId); if (!f) return; f.nota = v; syncFig(f); },
+      closeBalao,
+      remove() { const f = S.figs.find(x => x.id === S.sel); if (!f) return; closeBalao(); f.nota = ''; syncFig(f); S.figs = S.figs.filter(x => x.id !== f.id); S.links = S.links.filter(l => l[0] !== f.id && l[1] !== f.id); S.sel = null; renderSel(); draw(); },
+      clearAll() {
+        if ((S.figs.length || S.tema) && !confirm('Limpar a mesa? O que não guardaste perde-se.')) return;
+        closeBalao(); S.figs = []; S.links = []; S.sel = null; S.notas = ''; S.tema = ''; S._temaLine = '';
+        $('mesaNotas').value = ''; $('mesaTema').value = ''; setLinkMode(false); renderSel(); draw();
+      },
       setNotas(v) { S.notas = v; },
+      setTema(v) { S.tema = v; setLine(S, '_temaLine', v.trim() ? 'Tema: ' + v.trim().replace(/\s*\n\s*/g, ' ') : '', true); },
       template(k) {
         if (!k) return;
         if (S.figs.length && !confirm('Isto substitui o que está na mesa. Continuar?')) return;
+        closeBalao(); S.figs.forEach(f => { f.nota = ''; syncFig(f); });
         S.figs = []; S.links = []; S.sel = null;
         const A = (t, x, y) => addFig(t, undefined, x, y);
         let eu, o;
@@ -1765,12 +1858,12 @@
         if (k === 'filhos') { eu = A('eu', -0.25, -0.25); o = A('parceiro', 0.25, -0.25); const f1 = A('filho', -0.2, 0.35), f2 = A('filho', 0.2, 0.35); faceTo(eu, 0, 0.35); faceTo(o, 0, 0.35); faceTo(f1, 0, -0.25); faceTo(f2, 0, -0.25); }
         if (k === 'dinheiro') { eu = A('eu', 0, 0.4); o = A('dinheiro', 0, -0.35); faceTo(eu, o.x, o.y); faceTo(o, eu.x, eu.y); }
         if (k === 'trabalho') { eu = A('eu', 0, 0.4); o = A('trabalho', 0, -0.35); faceTo(eu, o.x, o.y); faceTo(o, eu.x, eu.y); }
-        S.theta = 0; document.getElementById('mesaTheta').value = 0; renderSel(); draw();
+        S.theta = 0; $('mesaTheta').value = 0; renderSel(); draw();
       },
       save() {
         if (!S.figs.length) { alert('A mesa está vazia.'); return; }
-        const inp = document.getElementById('mesaNomeMesa'), agora = new Date();
-        const nome = inp.value.trim() || ('Mesa ' + agora.toLocaleDateString('pt-PT') + ' ' + agora.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }));
+        const inp = $('mesaNomeMesa'), agora = new Date();
+        const nome = inp.value.trim() || (S.tema ? S.tema.slice(0, 40) : ('Mesa ' + agora.toLocaleDateString('pt-PT') + ' ' + agora.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' })));
         const l = store(); const s = snapshot(); s.nome = nome; s.data = agora.toLocaleDateString('pt-PT');
         l.unshift(s);
         try { localStorage.setItem(KEY, JSON.stringify(l.slice(0, 20))); } catch (e) { alert('Não foi possível guardar neste aparelho.'); return; }
@@ -1780,10 +1873,12 @@
       del(i) { const l = store(); l.splice(i, 1); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} renderSaved(); },
       png() {
         if (!S.figs.length) { alert('A mesa está vazia.'); return; }
+        closeBalao();
         const c = imgCanvas(); c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'mesa-sistemica.png'; document.body.appendChild(a); a.click(); a.remove(); }, 'image/png');
       },
       print() {
         if (!S.figs.length) { alert('A mesa está vazia.'); return; }
+        closeBalao();
         const url = imgCanvas().toDataURL('image/png'), w = window.open('', '_blank'); if (!w) { alert('Permite janelas pop-up para imprimir.'); return; }
         const nt = (S.notas || '').replace(/</g, '&lt;').replace(/\n/g, '<br>');
         w.document.write('<html><head><title>Mesa Sistémica</title><style>body{font-family:Georgia,serif;margin:24px;color:#2E2820}img{max-width:100%}h3{font-weight:400}</style></head><body><img src="' + url + '"><h3>O que notei</h3><p>' + (nt || '—') + '</p></body></html>');
@@ -1791,15 +1886,18 @@
       },
       mentora() {
         if (!S.figs.length) { alert('Monta primeiro a tua mesa.'); return; }
+        closeBalao();
         const partes = S.figs.map(f => { const o = S.figs.find(x => x.id === lookingAt(f)); return f.nome + (o ? ' (a olhar para ' + o.nome + ')' : ''); });
-        const lig = S.links.map(l => { const a = S.figs.find(f => f.id === l[0]), b = S.figs.find(f => f.id === l[1]); return a && b ? a.nome + ' ↔ ' + b.nome : ''; }).filter(Boolean);
-        let t = 'Montei uma mesa sistémica com estas figuras: ' + partes.join('; ') + '.';
+        const lig = S.links.map(l => { const a = S.figs.find(f => f.id === l[0]), b = S.figs.find(f => f.id === l[1]); return a && b ? a.nome + ' ↔ ' + b.nome + ' (ligação ' + NIVEL[l[2] || 1] + ')' : ''; }).filter(Boolean);
+        let t = '';
+        if (S.tema.trim()) t += 'O tema que quero trabalhar: ' + S.tema.trim() + '. ';
+        t += 'Montei uma mesa sistémica com estas figuras: ' + partes.join('; ') + '.';
         if (lig.length) t += ' Ligações que marquei: ' + lig.join('; ') + '.';
-        if (S.notas.trim()) t += ' O que notei: ' + S.notas.trim();
+        const livre = S.notas.trim(); if (livre) t += ' O que senti e notei: ' + livre.replace(/\n+/g, ' ');
         t += ' Podes ajudar-me a refletir sobre o que vejo, com cuidado e sem diagnósticos?';
-        setTimeout(() => { showPage('mentora'); const i = document.getElementById('chatInput'); if (i) { i.value = t; if (typeof autoResize === 'function') autoResize(i); i.focus(); } }, 0);
+        setTimeout(() => { showPage('mentora'); const i = $('chatInput'); if (i) { i.value = t; if (typeof autoResize === 'function') autoResize(i); i.focus(); } }, 0);
       },
-      _pos(id) { const f = S.figs.find(x => x.id === id); if (!f) return null; const G = figGeom(f); return { x: G.p.x, y: G.p.y - G.Hf * 0.5 }; },
+      _pos(id) { const f = S.figs.find(x => x.id === id); if (!f) return null; const G = figGeom(f); return { x: G.p.x, y: G.p.y - G.Hf * 0.5, tip: tipOf(f) }; },
       _S: S
     };
   })();
