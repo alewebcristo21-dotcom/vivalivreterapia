@@ -69,6 +69,41 @@
     .topbar-back:hover { background: rgba(79,122,82,0.08); }
     .sidebar-back { display: block; text-align: center; text-decoration: none; font-size: 0.8rem; color: var(--sage-lt); border: 1px solid rgba(181,204,182,0.3); border-radius: 2rem; padding: 0.55rem 0; margin-bottom: 0.9rem; }
     .sidebar-back:hover { background: rgba(181,204,182,0.12); }
+    /* ── MESA SISTÉMICA ── */
+    .mesa-layout { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); gap: 1.5rem; align-items: start; }
+    .mesa-card { background: var(--white); border: 1px solid var(--sand); border-radius: 1.3rem; padding: 1.1rem 1.2rem; margin-bottom: 1rem; }
+    .mesa-card h4 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.15rem; margin-bottom: .6rem; color: var(--text); }
+    .mesa-card .mesa-sub { font-size: .76rem; color: var(--text-lt); line-height: 1.55; margin-bottom: .7rem; font-weight: 300; }
+    .mesa-stage { position: relative; border-radius: 1.4rem; overflow: hidden; border: 1px solid var(--sand); background: radial-gradient(ellipse at 50% 35%, #FDFAF6 0%, #EDE2D0 100%); margin-bottom: 1rem; }
+    #mesaCanvas { display: block; width: 100%; touch-action: none; cursor: grab; }
+    #mesaCanvas.dragging { cursor: grabbing; }
+    .mesa-hint { position: absolute; left: 0; right: 0; bottom: 0.9rem; text-align: center; font-size: .78rem; color: var(--text-lt); padding: 0 1rem; pointer-events: none; }
+    .mesa-ctrls { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1.2rem; margin-bottom: 1rem; }
+    .mesa-ctrls label { display: block; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-lt); margin-bottom: .3rem; }
+    .mesa-ctrls input[type=range] { width: 100%; accent-color: var(--sage-dk); }
+    .mesa-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .mesa-btn { font-family: 'Jost', sans-serif; font-size: .78rem; padding: .5rem 1rem; border-radius: 2rem; border: 1px solid var(--sand); background: var(--white); color: var(--text); cursor: pointer; transition: all .2s; }
+    .mesa-btn:hover { border-color: var(--sage); background: rgba(122,158,126,.08); }
+    .mesa-btn.primary { background: var(--sage-dk); color: #fff; border-color: var(--sage-dk); }
+    .mesa-btn.primary:hover { background: #3d6140; }
+    .mesa-btn.on { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .mesa-btn.danger { color: #a0453a; border-color: rgba(160,69,58,.35); }
+    .mesa-figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+    .mesa-fig { font-family: 'Jost', sans-serif; display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .55rem .2rem; font-size: .68rem; line-height: 1.2; text-align: center; border: 1px solid var(--sand); border-radius: .9rem; background: var(--cream); color: var(--text); cursor: pointer; transition: all .2s; }
+    .mesa-fig span { font-size: 1.25rem; }
+    .mesa-fig:hover { border-color: var(--sage); transform: translateY(-2px); }
+    .mesa-sel { border-color: var(--sage-lt); background: rgba(181,204,182,.12); }
+    .mesa-sel input[type=text], .mesa-card input[type=text], .mesa-card textarea, .mesa-card select { width: 100%; font-family: 'Jost', sans-serif; font-size: .85rem; padding: .6rem .8rem; border: 1.5px solid var(--sand); border-radius: .8rem; background: var(--cream); color: var(--text); outline: none; margin-bottom: .6rem; }
+    .mesa-card input[type=text]:focus, .mesa-card textarea:focus, .mesa-card select:focus { border-color: var(--sage); }
+    .mesa-card textarea { min-height: 90px; resize: vertical; }
+    .mesa-steps { counter-reset: st; list-style: none; padding: 0; margin: 0; }
+    .mesa-steps li { position: relative; padding: .1rem 0 .7rem 2.1rem; font-size: .8rem; line-height: 1.55; color: var(--text-lt); font-weight: 300; }
+    .mesa-steps li strong { color: var(--text); font-weight: 500; display: block; }
+    .mesa-steps li::before { counter-increment: st; content: counter(st); position: absolute; left: 0; top: .05rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--sage-dk); color: #fff; font-size: .72rem; display: flex; align-items: center; justify-content: center; }
+    .mesa-saved { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem 0; border-top: 1px solid var(--sand); font-size: .8rem; }
+    .mesa-saved small { color: var(--text-lt); display: block; font-size: .68rem; }
+    .mesa-aviso { background: rgba(201,169,110,.14); border: 1px solid rgba(201,169,110,.45); border-radius: 1rem; padding: .9rem 1.1rem; font-size: .76rem; line-height: 1.6; color: var(--text-lt); margin-bottom: 1rem; }
+    @media (max-width: 900px) { .mesa-layout { grid-template-columns: 1fr; } .mesa-ctrls { grid-template-columns: 1fr; } }
     .sidebar-footer { padding: 1.2rem 1.8rem; border-top: 1px solid rgba(253,250,246,0.08); }
     .logout-btn { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: rgba(253,250,246,0.35); cursor: pointer; background: none; border: none; font-family: 'Jost', sans-serif; transition: color .3s; padding: 0; }
     .logout-btn:hover { color: rgba(253,250,246,0.7); }
@@ -244,6 +279,7 @@
         <p class="nav-section-title">Conteúdo</p>
         <a class="nav-item" onclick="showPage('cursos')"><span class="nav-icon">🎓</span> Cursos<span class="nav-soon">Em breve</span></a>
         <a class="nav-item" onclick="showPage('materiais')"><span class="nav-icon">🗺️</span> Mapa do Momento Presente</a>
+        <a class="nav-item" onclick="showPage('mesa')"><span class="nav-icon">🪑</span> Mesa Sistémica<span class="nav-soon" style="background:rgba(122,158,126,0.25);color:var(--sage-lt);">Novo</span></a>
         <a class="nav-item" onclick="showPage('encontro')"><span class="nav-icon">🎥</span> Encontro Semanal</a>
         <a class="nav-item" onclick="showPage('area51')"><span class="nav-icon">🔒</span> Área 51</a>
         <a class="nav-item" onclick="showPage('workshops')"><span class="nav-icon">🎬</span> Workshops Gravados</a>
@@ -314,6 +350,92 @@
         </div>
       </div>
       <!-- MAPA -->
+      <div class="page-content" id="page-mesa">
+        <div class="section-header">
+          <h3>Mesa <em>Sistémica</em></h3>
+          <p>Monta o teu sistema em cima da mesa, olha para ele de fora e de dentro, e guarda o que descobrires.</p>
+        </div>
+        <div class="mesa-aviso">🌿 Esta mesa é uma <strong>ferramenta de autoconhecimento e reflexão</strong>. Não substitui acompanhamento terapêutico nem faz diagnósticos. Se surgirem emoções muito fortes, pára, respira fundo e, se precisares, fala com a Mônica ou com um profissional.</div>
+        <div class="mesa-layout">
+          <div class="mesa-main">
+            <div class="mesa-stage">
+              <canvas id="mesaCanvas"></canvas>
+              <div class="mesa-hint" id="mesaHint">Escolhe um modelo ou adiciona figuras. Arrasta as figuras; arrasta o fundo para rodar a mesa.</div>
+            </div>
+            <div class="mesa-ctrls">
+              <div><label for="mesaTheta">Rodar a mesa</label><input type="range" id="mesaTheta" min="0" max="360" value="0" oninput="mesa.setTheta(this.value)"></div>
+              <div><label for="mesaPhi">Inclinação (de lado ↔ de cima)</label><input type="range" id="mesaPhi" min="25" max="90" value="60" oninput="mesa.setPhi(this.value)"></div>
+            </div>
+            <div class="mesa-row" style="margin-bottom:1rem;">
+              <button class="mesa-btn" onclick="mesa.resetView()">↺ Vista normal</button>
+              <button class="mesa-btn" id="mesaLinkBtn" onclick="mesa.toggleLink()">🔗 Ligar duas figuras</button>
+              <button class="mesa-btn danger" onclick="mesa.clearAll()">🧹 Limpar mesa</button>
+            </div>
+            <div class="mesa-card mesa-sel" id="mesaSel" style="display:none;">
+              <h4 id="mesaSelTitulo">Figura escolhida</h4>
+              <input type="text" id="mesaNome" maxlength="30" oninput="mesa.rename(this.value)" placeholder="Nome da figura">
+              <label style="font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-lt);">Olha para…</label>
+              <select id="mesaOlhar" onchange="mesa.lookAt(this.value)"></select>
+              <div class="mesa-row">
+                <button class="mesa-btn" onclick="mesa.turn(-15)">⟲ Virar</button>
+                <button class="mesa-btn" onclick="mesa.turn(15)">Virar ⟳</button>
+                <button class="mesa-btn primary" onclick="mesa.viewFrom()">👁 Ver por este lugar</button>
+                <button class="mesa-btn danger" onclick="mesa.remove()">🗑 Remover</button>
+              </div>
+            </div>
+          </div>
+          <div class="mesa-side">
+            <div class="mesa-card">
+              <h4>Modelos rápidos</h4>
+              <select id="mesaTpl" onchange="mesa.template(this.value); this.value='';">
+                <option value="">Escolher um modelo…</option>
+                <option value="familia">Família de origem</option>
+                <option value="casal">Relação de casal</option>
+                <option value="filhos">Eu e os meus filhos</option>
+                <option value="dinheiro">Eu e o dinheiro</option>
+                <option value="trabalho">Eu e o trabalho</option>
+              </select>
+              <div class="mesa-sub" style="margin-bottom:0;">Um modelo é só um ponto de partida. Muda as figuras de sítio como sentires.</div>
+            </div>
+            <div class="mesa-card">
+              <h4>Figuras</h4>
+              <div class="mesa-figs" id="mesaFigs"></div>
+              <div style="display:flex;gap:.5rem;margin-top:.8rem;">
+                <input type="text" id="mesaLivre" maxlength="30" placeholder="Outro nome (ex.: Tio Carlos)" style="margin-bottom:0;" onkeydown="if(event.key==='Enter')mesa.addLivre()">
+                <button class="mesa-btn primary" onclick="mesa.addLivre()">+</button>
+              </div>
+            </div>
+            <div class="mesa-card">
+              <h4>Passo a passo</h4>
+              <ol class="mesa-steps">
+                <li><strong>Monta</strong>Escolhe uma pergunta tua e coloca na mesa quem e o que faz parte dela.</li>
+                <li><strong>Observa</strong>Roda a mesa, muda a inclinação e vê por cada lugar. Quem está longe? Quem está sozinho(a)? Para onde olha cada um?</li>
+                <li><strong>Move</strong>Se sentires que algo pede outro lugar, muda a figura e repara no que muda dentro de ti.</li>
+                <li><strong>Encerra</strong>Escreve o que notaste, guarda a mesa e dá um momento de silêncio e respiração.</li>
+              </ol>
+            </div>
+            <div class="mesa-card">
+              <h4>O que notei</h4>
+              <textarea id="mesaNotas" placeholder="Escreve aqui o que sentiste e descobriste..." oninput="mesa.setNotas(this.value)"></textarea>
+              <div class="mesa-row">
+                <button class="mesa-btn primary" onclick="mesa.mentora()">💬 Refletir com a Mentora</button>
+              </div>
+            </div>
+            <div class="mesa-card">
+              <h4>Guardar</h4>
+              <input type="text" id="mesaNomeMesa" maxlength="40" placeholder="Nome desta mesa (ex.: Família 12/12)">
+              <div class="mesa-row">
+                <button class="mesa-btn primary" onclick="mesa.save()">💾 Guardar mesa</button>
+                <button class="mesa-btn" onclick="mesa.png()">📷 Imagem</button>
+                <button class="mesa-btn" onclick="mesa.print()">🖨️ Imprimir</button>
+              </div>
+              <div id="mesaSaved" style="margin-top:.8rem;"></div>
+              <div class="mesa-sub" style="margin:.6rem 0 0;">As mesas ficam guardadas neste aparelho. Para as levar contigo, usa "Imagem".</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="page-content" id="page-materiais">
         <div class="section-header">
           <h3>Mapa do <em>Momento Presente</em></h3>
@@ -1298,7 +1420,7 @@
   
   // ── Atalho vindo da página inicial: mentora.html?app=oraculo ──
   (function(){
-    const APPS={mentora:['🌿','Mentora MAVC'],prosperidade:['💰','Gestor Financeiro'],oraculo:['🔮','Oráculo dos Sonhos'],maia:['🌙','Calendário Maia']};
+    const APPS={mentora:['🌿','Mentora MAVC'],prosperidade:['💰','Gestor Financeiro'],mesa:['🪑','Mesa Sistémica'],oraculo:['🔮','Oráculo dos Sonhos'],maia:['🌙','Calendário Maia']};
     const id=new URLSearchParams(location.search).get('app');
     if(id && APPS[id]){
       window.__goApp=id;
@@ -1326,6 +1448,362 @@
     if (window.__goApp) { const g = window.__goApp; window.__goApp = null; setTimeout(() => { try { showPage(g); } catch(e) {} }, 50); }
   }
 
+
+  // ── MESA SISTÉMICA (pseudo-3D em canvas, sem dependências) ──
+  const mesa = (function () {
+    const TIPOS = {
+      eu:       { n: 'Eu',                 e: '🙂', c: '#4F7A52' },
+      pai:      { n: 'Pai',                e: '👨', c: '#3F6C99' },
+      mae:      { n: 'Mãe',                e: '👩', c: '#B8605A' },
+      avop:     { n: 'Avô paterno',        e: '👴', c: '#5E86B3' },
+      avpp:     { n: 'Avó paterna',        e: '👵', c: '#7FA0C6' },
+      avom:     { n: 'Avô materno',        e: '👴', c: '#C98079' },
+      avmm:     { n: 'Avó materna',        e: '👵', c: '#D8A09B' },
+      irmao:    { n: 'Irmão / Irmã',       e: '🧑', c: '#7A9E7E' },
+      parceiro: { n: 'Parceiro(a)',        e: '💞', c: '#9A7A56' },
+      ex:       { n: 'Ex-parceiro(a)',     e: '💔', c: '#8A7A8F' },
+      filho:    { n: 'Filho(a)',           e: '🧒', c: '#C4A24A' },
+      falecido: { n: 'Alguém que partiu',  e: '🕊️', c: '#8E9AA3' },
+      dinheiro: { n: 'Dinheiro',           e: '💰', c: '#C9A96E' },
+      trabalho: { n: 'Trabalho',           e: '💼', c: '#5A6B7A' },
+      casa:     { n: 'Casa / Lar',         e: '🏠', c: '#8A6A45' },
+      sintoma:  { n: 'Sintoma / Problema', e: '🌀', c: '#A0524A' },
+      sonho:    { n: 'Objetivo / Sonho',   e: '⭐', c: '#D4A82C' },
+      outro:    { n: 'Outro',              e: '✨', c: '#6B5D52' }
+    };
+    const KEY = 'vl_mesas_v1';
+    const S = { figs: [], links: [], sel: null, theta: 0, phi: 60 * Math.PI / 180, linkMode: false, linkFrom: null, notas: '' };
+    let uid = 1, cv = null, ctx = null, W = 0, H = 0, R = 0, cx = 0, cy = 0, drag = null, ready = false;
+
+    const sp = () => Math.sin(S.phi), cp = () => Math.cos(S.phi);
+    function proj(x, y) {
+      const c = Math.cos(S.theta), s = Math.sin(S.theta);
+      const rx = x * c - y * s, ry = x * s + y * c;
+      return { x: cx + R * rx, y: cy + R * ry * sp(), d: ry };
+    }
+    function unproj(px, py) {
+      const rx = (px - cx) / R, ry = (py - cy) / (R * sp());
+      const c = Math.cos(S.theta), s = Math.sin(S.theta);
+      return { x: rx * c + ry * s, y: -rx * s + ry * c };
+    }
+
+    function layout() {
+      if (!cv) return;
+      const w = cv.parentElement.clientWidth;
+      if (!w) return;
+      W = Math.max(280, w);
+      H = Math.round(Math.min(Math.max(W * 0.82, 340), 560));
+      const dpr = window.devicePixelRatio || 1;
+      cv.style.height = H + 'px';
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      R = Math.min(W * 0.45, H * 0.84 / (2 * sp() + 0.34 * cp()));
+      cx = W / 2; cy = H * 0.06 + R * 0.34 * cp() + R * sp();
+    }
+
+    function shade(hex, k) {
+      const n = parseInt(hex.slice(1), 16);
+      let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+      r = Math.max(0, Math.min(255, Math.round(r + k))); g = Math.max(0, Math.min(255, Math.round(g + k))); b = Math.max(0, Math.min(255, Math.round(b + k)));
+      return 'rgb(' + r + ',' + g + ',' + b + ')';
+    }
+    function ell(x, y, rx, ry) { ctx.beginPath(); ctx.ellipse(x, y, Math.max(rx, 0.1), Math.max(ry, 0.1), 0, 0, Math.PI * 2); }
+
+    function drawTable() {
+      const s = sp(), th = R * 0.07 * cp() + 3;
+      // borda (espessura)
+      ell(cx, cy + th, R * 1.03, R * 1.03 * s); ctx.fillStyle = '#6E5233'; ctx.fill();
+      ell(cx, cy, R * 1.03, R * 1.03 * s); ctx.fillStyle = '#8A6A45'; ctx.fill();
+      // tampo
+      const g = ctx.createRadialGradient(cx, cy - R * s * 0.2, R * 0.1, cx, cy, R);
+      g.addColorStop(0, '#F4ECDD'); g.addColorStop(1, '#DCCDB2');
+      ell(cx, cy, R, R * s); ctx.fillStyle = g; ctx.fill();
+      // anéis
+      ctx.strokeStyle = 'rgba(154,122,86,.35)'; ctx.lineWidth = 1.2;
+      [0.33, 0.66].forEach(k => { ell(cx, cy, R * k, R * k * s); ctx.stroke(); });
+      // marcas de rotação
+      for (let i = 0; i < 24; i++) {
+        const a = i * Math.PI / 12, big = i % 6 === 0;
+        const p1 = proj(Math.cos(a) * 0.93, Math.sin(a) * 0.93), p2 = proj(Math.cos(a) * (big ? 0.84 : 0.88), Math.sin(a) * (big ? 0.84 : 0.88));
+        ctx.strokeStyle = (i === 6) ? '#C9A96E' : 'rgba(110,82,51,.55)'; ctx.lineWidth = (i === 6) ? 3 : (big ? 2 : 1);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      }
+      // centro
+      ell(cx, cy, 3, 3 * s); ctx.fillStyle = 'rgba(154,122,86,.7)'; ctx.fill();
+    }
+
+    function figGeom(f) {
+      const p = proj(f.x, f.y), rb = R * 0.075, Hf = R * 0.26 * cp();
+      return { p, rb, Hf, hr: rb * 0.95, hy: p.y - Hf - rb * 0.55 };
+    }
+
+    function drawFig(f, labels) {
+      const t = TIPOS[f.tipo] || TIPOS.outro, G = figGeom(f), p = G.p, rb = G.rb, s = sp();
+      if (labels) {
+        ctx.font = '600 12px Jost, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        const txt = f.nome, ty = p.y + rb * 1.25 * s + 13, tw = ctx.measureText(txt).width + 12;
+        ctx.fillStyle = 'rgba(253,250,246,.92)';
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(p.x - tw / 2, ty - 9, tw, 18, 9) : ctx.rect(p.x - tw / 2, ty - 9, tw, 18); ctx.fill();
+        ctx.fillStyle = '#2E2820'; ctx.fillText(txt, p.x, ty);
+        return;
+      }
+      // sombra
+      ell(p.x + 2, p.y + 2, rb * 1.3, rb * 1.3 * s); ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fill();
+      // seta no chão (direção do olhar)
+      const tip = proj(f.x + Math.cos(f.a) * 0.19, f.y + Math.sin(f.a) * 0.19);
+      const vx = tip.x - p.x, vy = tip.y - p.y, L = Math.hypot(vx, vy) || 1, ux = vx / L, uy = vy / L;
+      ctx.strokeStyle = t.c; ctx.fillStyle = t.c; ctx.lineWidth = 3; ctx.globalAlpha = .85;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tip.x, tip.y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(tip.x + ux * 7, tip.y + uy * 7); ctx.lineTo(tip.x - uy * 5, tip.y + ux * 5); ctx.lineTo(tip.x + uy * 5, tip.y - ux * 5); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1;
+      // seleção
+      if (S.sel === f.id || S.linkFrom === f.id) {
+        ell(p.x, p.y, rb * 1.9, rb * 1.9 * s); ctx.strokeStyle = S.linkFrom === f.id ? '#C9A96E' : '#4F7A52'; ctx.lineWidth = 3; ctx.stroke();
+      }
+      // base
+      ell(p.x, p.y, rb * 1.05, rb * 1.05 * s); ctx.fillStyle = shade(t.c, -30); ctx.fill();
+      // corpo
+      const top = p.y - G.Hf, bw = rb, tw = rb * 0.62;
+      const bg = ctx.createLinearGradient(p.x - bw, 0, p.x + bw, 0);
+      bg.addColorStop(0, shade(t.c, 35)); bg.addColorStop(1, shade(t.c, -25));
+      ctx.beginPath(); ctx.moveTo(p.x - bw, p.y); ctx.quadraticCurveTo(p.x - bw * 0.95, top + G.Hf * 0.4, p.x - tw, top);
+      ctx.lineTo(p.x + tw, top); ctx.quadraticCurveTo(p.x + bw * 0.95, top + G.Hf * 0.4, p.x + bw, p.y);
+      ctx.ellipse(p.x, p.y, bw, bw * s, 0, 0, Math.PI, false); ctx.closePath(); ctx.fillStyle = bg; ctx.fill();
+      // cabeça
+      ctx.beginPath(); ctx.arc(p.x, G.hy, G.hr, 0, Math.PI * 2); ctx.fillStyle = '#FBF3E6'; ctx.fill(); ctx.strokeStyle = t.c; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.font = Math.round(G.hr * 1.25) + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#000'; ctx.fillText(t.e, p.x, G.hy + 1);
+      // nariz (olhar)
+      const fa = f.a + S.theta, fx = Math.cos(fa), fy = Math.sin(fa) * s;
+      const fl = Math.hypot(fx, fy) || 1;
+      ctx.beginPath(); ctx.arc(p.x + fx / fl * G.hr * 1.02, G.hy + fy / fl * G.hr * 1.02, 3.6, 0, Math.PI * 2); ctx.fillStyle = '#2E2820'; ctx.fill();
+    }
+
+    function draw() {
+      if (!ctx || !W) return;
+      ctx.clearRect(0, 0, W, H);
+      drawTable();
+      // ligações
+      ctx.setLineDash([7, 5]); ctx.strokeStyle = '#B08A45'; ctx.lineWidth = 2.2;
+      S.links.forEach(l => {
+        const a = S.figs.find(f => f.id === l[0]), b = S.figs.find(f => f.id === l[1]); if (!a || !b) return;
+        const pa = proj(a.x, a.y), pb = proj(b.x, b.y);
+        ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      const order = S.figs.slice().sort((a, b) => proj(a.x, a.y).d - proj(b.x, b.y).d);
+      order.forEach(f => drawFig(f, false));
+      order.forEach(f => drawFig(f, true));
+      const hint = document.getElementById('mesaHint');
+      if (hint) hint.style.display = S.figs.length ? 'none' : 'block';
+    }
+
+    function hit(px, py) {
+      const order = S.figs.slice().sort((a, b) => proj(a.x, a.y).d - proj(b.x, b.y).d).reverse();
+      for (const f of order) {
+        const G = figGeom(f);
+        if (Math.abs(px - G.p.x) < G.rb * 1.5 && py > G.hy - G.hr * 1.2 && py < G.p.y + G.rb * 0.9) return f;
+      }
+      return null;
+    }
+    function pos(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) }; }
+
+    function onDown(e) {
+      const q = pos(e), f = hit(q.x, q.y);
+      cv.setPointerCapture(e.pointerId);
+      if (S.linkMode) {
+        if (f) {
+          if (!S.linkFrom) S.linkFrom = f.id;
+          else if (S.linkFrom !== f.id) {
+            const i = S.links.findIndex(l => (l[0] === S.linkFrom && l[1] === f.id) || (l[1] === S.linkFrom && l[0] === f.id));
+            if (i >= 0) S.links.splice(i, 1); else S.links.push([S.linkFrom, f.id]);
+            S.linkFrom = null; setLinkMode(false);
+          }
+          draw();
+        }
+        return;
+      }
+      if (f) {
+        S.sel = f.id; const G = figGeom(f);
+        drag = { t: 'fig', f, ox: q.x - G.p.x, oy: q.y - G.p.y };
+      } else {
+        S.sel = null; drag = { t: 'rot', sx: q.x, st: S.theta };
+      }
+      cv.classList.add('dragging'); renderSel(); draw();
+    }
+    function onMove(e) {
+      if (!drag) return;
+      const q = pos(e);
+      if (drag.t === 'fig') {
+        const u = unproj(q.x - drag.ox, q.y - drag.oy), r = Math.hypot(u.x, u.y), k = r > 0.94 ? 0.94 / r : 1;
+        drag.f.x = u.x * k; drag.f.y = u.y * k;
+      } else {
+        S.theta = drag.st + (q.x - drag.sx) * 0.01;
+        const deg = ((S.theta * 180 / Math.PI) % 360 + 360) % 360; document.getElementById('mesaTheta').value = Math.round(deg);
+      }
+      draw();
+    }
+    function onUp() { drag = null; if (cv) cv.classList.remove('dragging'); }
+
+    function faceTo(f, tx, ty) { f.a = Math.atan2(ty - f.y, tx - f.x); }
+    function nomeUnico(base) {
+      const usados = S.figs.map(f => f.nome); if (!usados.includes(base)) return base;
+      let i = 2; while (usados.includes(base + ' ' + i)) i++; return base + ' ' + i;
+    }
+    function addFig(tipo, nome, x, y, a) {
+      const n = S.figs.length;
+      if (x === undefined) {
+        let best = null, bestD = -1;
+        [0.62, 0.78, 0.42, 0.88, 0.22].forEach(r => {
+          for (let k = 0; k < 16; k++) {
+            const ang = (k * Math.PI / 8) + 0.4, px = Math.cos(ang) * r, py = Math.sin(ang) * r;
+            const d = S.figs.reduce((m, o) => Math.min(m, Math.hypot(o.x - px, o.y - py)), 9);
+            if (d >= 0.3 && bestD < 0.3) { best = { x: px, y: py }; bestD = d; }
+            else if (bestD < 0.3 && d > bestD) { best = { x: px, y: py }; bestD = d; }
+          }
+        });
+        x = best.x; y = best.y;
+      }
+      const f = { id: uid++, tipo, nome: nomeUnico(nome || (TIPOS[tipo] || TIPOS.outro).n), x, y, a: 0 };
+      if (a === undefined) faceTo(f, 0, 0); else f.a = a;
+      S.figs.push(f); return f;
+    }
+
+    function renderFigs() {
+      document.getElementById('mesaFigs').innerHTML = Object.keys(TIPOS).map(k =>
+        '<button class="mesa-fig" onclick="mesa.add(\'' + k + '\')"><span>' + TIPOS[k].e + '</span>' + TIPOS[k].n + '</button>').join('');
+    }
+    function renderSel() {
+      const box = document.getElementById('mesaSel'), f = S.figs.find(x => x.id === S.sel);
+      if (!f) { box.style.display = 'none'; return; }
+      box.style.display = 'block';
+      document.getElementById('mesaSelTitulo').textContent = (TIPOS[f.tipo] || TIPOS.outro).e + ' ' + f.nome;
+      const inp = document.getElementById('mesaNome'); if (document.activeElement !== inp) inp.value = f.nome;
+      const sel = document.getElementById('mesaOlhar');
+      const alvo = lookingAt(f);
+      sel.innerHTML = '<option value="c"' + (alvo === 'c' ? ' selected' : '') + '>o centro da mesa</option>' +
+        S.figs.filter(o => o.id !== f.id).map(o => '<option value="' + o.id + '"' + (alvo === o.id ? ' selected' : '') + '>' + o.nome + '</option>').join('');
+    }
+    function lookingAt(f) {
+      let best = null, bd = 0.42;
+      S.figs.forEach(o => {
+        if (o.id === f.id) return;
+        let d = Math.abs(Math.atan2(o.y - f.y, o.x - f.x) - f.a); d = Math.min(d, Math.PI * 2 - d);
+        if (d < bd) { bd = d; best = o.id; }
+      });
+      return best;
+    }
+
+    function setLinkMode(on) {
+      S.linkMode = on; if (!on) S.linkFrom = null;
+      const b = document.getElementById('mesaLinkBtn'); if (b) b.classList.toggle('on', on);
+      const h = document.getElementById('mesaHint');
+      if (on && h && !S.figs.length) h.style.display = 'block';
+    }
+
+    function snapshot() { return JSON.parse(JSON.stringify({ figs: S.figs, links: S.links, theta: S.theta, phi: S.phi, notas: S.notas })); }
+    function loadState(d) {
+      S.figs = d.figs || []; S.links = d.links || []; S.theta = d.theta || 0; S.phi = d.phi || 60 * Math.PI / 180; S.notas = d.notas || ''; S.sel = null;
+      uid = S.figs.reduce((m, f) => Math.max(m, f.id), 0) + 1;
+      document.getElementById('mesaNotas').value = S.notas;
+      document.getElementById('mesaTheta').value = Math.round(((S.theta * 180 / Math.PI) % 360 + 360) % 360);
+      document.getElementById('mesaPhi').value = Math.round(S.phi * 180 / Math.PI);
+      layout(); renderSel(); draw();
+    }
+    function store() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+    function renderSaved() {
+      const list = store(), box = document.getElementById('mesaSaved');
+      box.innerHTML = list.length ? list.map((m, i) =>
+        '<div class="mesa-saved"><div>' + m.nome.replace(/</g, '&lt;') + '<small>' + m.data + ' · ' + m.figs.length + ' figuras</small></div>' +
+        '<div class="mesa-row"><button class="mesa-btn" onclick="mesa.load(' + i + ')">Abrir</button><button class="mesa-btn danger" onclick="mesa.del(' + i + ')">✕</button></div></div>').join('') : '';
+    }
+
+    function imgCanvas() {
+      const dpr = window.devicePixelRatio || 1, hd = 64 * dpr;
+      const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height + hd;
+      const x = c.getContext('2d');
+      x.fillStyle = '#F5EFE6'; x.fillRect(0, 0, c.width, c.height);
+      x.fillStyle = '#2E2820'; x.font = (22 * dpr) + 'px Georgia, serif'; x.textAlign = 'left'; x.textBaseline = 'middle';
+      x.fillText('Mesa Sistémica · Viva Livre Terapias', 18 * dpr, 30 * dpr);
+      x.fillStyle = '#6B5D52'; x.font = (13 * dpr) + 'px sans-serif';
+      x.fillText(new Date().toLocaleDateString('pt-PT') + (document.getElementById('mesaNomeMesa').value ? '  ·  ' + document.getElementById('mesaNomeMesa').value : ''), 18 * dpr, 52 * dpr);
+      x.drawImage(cv, 0, hd); return c;
+    }
+
+    return {
+      init() {
+        if (!ready) {
+          cv = document.getElementById('mesaCanvas'); ctx = cv.getContext('2d');
+          cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove);
+          cv.addEventListener('pointerup', onUp); cv.addEventListener('pointercancel', onUp);
+          window.addEventListener('resize', () => { layout(); draw(); });
+          renderFigs(); renderSaved(); ready = true;
+        }
+        layout(); draw();
+      },
+      add(tipo) { const f = addFig(tipo); S.sel = f.id; renderSel(); draw(); },
+      addLivre() { const i = document.getElementById('mesaLivre'), n = i.value.trim(); if (!n) return; const f = addFig('outro', n); i.value = ''; S.sel = f.id; renderSel(); draw(); },
+      setTheta(v) { S.theta = v * Math.PI / 180; draw(); },
+      setPhi(v) { S.phi = v * Math.PI / 180; layout(); draw(); },
+      resetView() { S.theta = 0; S.phi = 60 * Math.PI / 180; document.getElementById('mesaTheta').value = 0; document.getElementById('mesaPhi').value = 60; layout(); draw(); },
+      toggleLink() { if (S.figs.length < 2) { alert('Precisas de pelo menos duas figuras na mesa.'); return; } setLinkMode(!S.linkMode); draw(); },
+      rename(v) { const f = S.figs.find(x => x.id === S.sel); if (!f) return; f.nome = v || (TIPOS[f.tipo] || TIPOS.outro).n; document.getElementById('mesaSelTitulo').textContent = (TIPOS[f.tipo] || TIPOS.outro).e + ' ' + f.nome; draw(); },
+      lookAt(v) { const f = S.figs.find(x => x.id === S.sel); if (!f) return; if (v === 'c') faceTo(f, 0, 0); else { const o = S.figs.find(x => String(x.id) === String(v)); if (o) faceTo(f, o.x, o.y); } draw(); },
+      turn(deg) { const f = S.figs.find(x => x.id === S.sel); if (!f) return; f.a += deg * Math.PI / 180; renderSel(); draw(); },
+      viewFrom() { const f = S.figs.find(x => x.id === S.sel); if (!f) return; S.theta = -Math.PI / 2 - f.a; document.getElementById('mesaTheta').value = Math.round(((S.theta * 180 / Math.PI) % 360 + 360) % 360); draw(); },
+      remove() { S.figs = S.figs.filter(f => f.id !== S.sel); S.links = S.links.filter(l => l[0] !== S.sel && l[1] !== S.sel); S.sel = null; renderSel(); draw(); },
+      clearAll() { if (S.figs.length && !confirm('Limpar a mesa? O que não guardaste perde-se.')) return; S.figs = []; S.links = []; S.sel = null; S.notas = ''; document.getElementById('mesaNotas').value = ''; setLinkMode(false); renderSel(); draw(); },
+      setNotas(v) { S.notas = v; },
+      template(k) {
+        if (!k) return;
+        if (S.figs.length && !confirm('Isto substitui o que está na mesa. Continuar?')) return;
+        S.figs = []; S.links = []; S.sel = null;
+        const A = (t, x, y) => addFig(t, undefined, x, y);
+        let eu, o;
+        if (k === 'familia') { const pai = A('pai', -0.38, -0.3), mae = A('mae', 0.38, -0.3); eu = A('eu', 0, 0.42); faceTo(pai, mae.x, mae.y); faceTo(mae, pai.x, pai.y); faceTo(eu, 0, -0.3); }
+        if (k === 'casal') { eu = A('eu', -0.3, 0.05); o = A('parceiro', 0.3, 0.05); faceTo(eu, o.x, o.y); faceTo(o, eu.x, eu.y); }
+        if (k === 'filhos') { eu = A('eu', -0.25, -0.25); o = A('parceiro', 0.25, -0.25); const f1 = A('filho', -0.2, 0.35), f2 = A('filho', 0.2, 0.35); faceTo(eu, 0, 0.35); faceTo(o, 0, 0.35); faceTo(f1, 0, -0.25); faceTo(f2, 0, -0.25); }
+        if (k === 'dinheiro') { eu = A('eu', 0, 0.4); o = A('dinheiro', 0, -0.35); faceTo(eu, o.x, o.y); faceTo(o, eu.x, eu.y); }
+        if (k === 'trabalho') { eu = A('eu', 0, 0.4); o = A('trabalho', 0, -0.35); faceTo(eu, o.x, o.y); faceTo(o, eu.x, eu.y); }
+        S.theta = 0; document.getElementById('mesaTheta').value = 0; renderSel(); draw();
+      },
+      save() {
+        if (!S.figs.length) { alert('A mesa está vazia.'); return; }
+        const inp = document.getElementById('mesaNomeMesa'), agora = new Date();
+        const nome = inp.value.trim() || ('Mesa ' + agora.toLocaleDateString('pt-PT') + ' ' + agora.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }));
+        const l = store(); const s = snapshot(); s.nome = nome; s.data = agora.toLocaleDateString('pt-PT');
+        l.unshift(s);
+        try { localStorage.setItem(KEY, JSON.stringify(l.slice(0, 20))); } catch (e) { alert('Não foi possível guardar neste aparelho.'); return; }
+        inp.value = ''; renderSaved();
+      },
+      load(i) { const l = store(); if (l[i]) loadState(l[i]); },
+      del(i) { const l = store(); l.splice(i, 1); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} renderSaved(); },
+      png() {
+        if (!S.figs.length) { alert('A mesa está vazia.'); return; }
+        const c = imgCanvas(); c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'mesa-sistemica.png'; document.body.appendChild(a); a.click(); a.remove(); }, 'image/png');
+      },
+      print() {
+        if (!S.figs.length) { alert('A mesa está vazia.'); return; }
+        const url = imgCanvas().toDataURL('image/png'), w = window.open('', '_blank'); if (!w) { alert('Permite janelas pop-up para imprimir.'); return; }
+        const nt = (S.notas || '').replace(/</g, '&lt;').replace(/\n/g, '<br>');
+        w.document.write('<html><head><title>Mesa Sistémica</title><style>body{font-family:Georgia,serif;margin:24px;color:#2E2820}img{max-width:100%}h3{font-weight:400}</style></head><body><img src="' + url + '"><h3>O que notei</h3><p>' + (nt || '—') + '</p></body></html>');
+        w.document.close(); setTimeout(() => { w.focus(); w.print(); }, 400);
+      },
+      mentora() {
+        if (!S.figs.length) { alert('Monta primeiro a tua mesa.'); return; }
+        const partes = S.figs.map(f => { const o = S.figs.find(x => x.id === lookingAt(f)); return f.nome + (o ? ' (a olhar para ' + o.nome + ')' : ''); });
+        const lig = S.links.map(l => { const a = S.figs.find(f => f.id === l[0]), b = S.figs.find(f => f.id === l[1]); return a && b ? a.nome + ' ↔ ' + b.nome : ''; }).filter(Boolean);
+        let t = 'Montei uma mesa sistémica com estas figuras: ' + partes.join('; ') + '.';
+        if (lig.length) t += ' Ligações que marquei: ' + lig.join('; ') + '.';
+        if (S.notas.trim()) t += ' O que notei: ' + S.notas.trim();
+        t += ' Podes ajudar-me a refletir sobre o que vejo, com cuidado e sem diagnósticos?';
+        setTimeout(() => { showPage('mentora'); const i = document.getElementById('chatInput'); if (i) { i.value = t; if (typeof autoResize === 'function') autoResize(i); i.focus(); } }, 0);
+      },
+      _pos(id) { const f = S.figs.find(x => x.id === id); if (!f) return null; const G = figGeom(f); return { x: G.p.x, y: G.p.y - G.Hf * 0.5 }; },
+      _S: S
+    };
+  })();
+
   function showPage(id) {
     document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -1333,10 +1811,11 @@
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
-    const titles = { dashboard:'Início', cursos:'Cursos', materiais:'Mapa do Momento Presente 🗺️', encontro:'Encontro Semanal 🎥', area51:'Área 51 🔒', workshops:'Workshops Gravados 🎬', senha:'Alterar Senha 🔑', mentora:'Mentora MAVC', oraculo:'Oráculo dos Sonhos 🔮', maia:'Calendário Maia 🌙', socio:'Sócio Estratégico 🚀', prosperidade:'Prosperidade Sistémica 💰', porta:'Método P.O.R.T.A. 🌱', adminPanel:'Gerir Membros 👥' };
+    const titles = { dashboard:'Início', cursos:'Cursos', materiais:'Mapa do Momento Presente 🗺️', mesa:'Mesa Sistémica 🪑', encontro:'Encontro Semanal 🎥', area51:'Área 51 🔒', workshops:'Workshops Gravados 🎬', senha:'Alterar Senha 🔑', mentora:'Mentora MAVC', oraculo:'Oráculo dos Sonhos 🔮', maia:'Calendário Maia 🌙', socio:'Sócio Estratégico 🚀', prosperidade:'Prosperidade Sistémica 💰', porta:'Método P.O.R.T.A. 🌱', adminPanel:'Gerir Membros 👥' };
     document.getElementById('topbarTitle').textContent = titles[id] || id;
     event?.currentTarget?.classList.add('active');
     if (id === 'encontro') carregarGravacoes();
+    if (id === 'mesa') setTimeout(() => mesa.init(), 30);
     if (id === 'workshops') carregarWorkshops();
     if (id === 'area51' && a51SenhaOk) {
       document.getElementById('a51Bloqueado').style.display = 'none';
@@ -1730,6 +2209,7 @@
   <button onclick="showPage('oraculo')"><span>🔮</span>Oráculo</button>
   <button onclick="showPage('maia')"><span>🌙</span>Maia</button>
   <button onclick="showPage('materiais')"><span>🗺️</span>Mapa</button>
+  <button onclick="showPage('mesa')"><span>🪑</span>Mesa</button>
   <button onclick="showPage('encontro')"><span>🎥</span>Encontro</button>
   <button onclick="showPage('cursos')"><span>🎓</span>Cursos</button>
   <button onclick="showPage('prosperidade')"><span>💰</span>Prósp.</button>
