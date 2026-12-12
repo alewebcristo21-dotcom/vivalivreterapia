@@ -352,7 +352,7 @@
 <a class="dash-app" onclick="showPage('mentora')" style="background:linear-gradient(110deg,#2E2820 0%,#4F7A52 100%);"><div class="dash-txt"><h4>🌿 Mentora MAVC</h4><p>A tua mentora virtual, disponível 24h, com o olhar sistémico da Mônica.</p></div><div class="dash-ph"><img src="img/app-2.jpg" alt="" loading="lazy" style="object-position:center 25%;"></div><span class="dash-go">→</span></a>
 <a class="dash-app" onclick="showPage('mesa')" style="background:linear-gradient(110deg,#2A2118 0%,#8A6A45 100%);"><div class="dash-txt"><span class="dash-tag">NOVO</span><h4>🪑 Mesa Sistémica</h4><p>Monta o teu sistema em cima da mesa, roda, muda de lugar e escreve o que sentes.</p></div><div class="dash-ph"><img src="img/app-7.jpg" alt="" loading="lazy" style="object-position:center 20%;"></div><span class="dash-go">→</span></a>
 <a class="dash-app" onclick="showPage('materiais')" style="background:linear-gradient(110deg,#3A2D22 0%,#9A7A56 100%);"><div class="dash-txt"><h4>🗺️ Mapa do Momento Presente</h4><p>Exercício de autoconhecimento sistémico, com o teu diagnóstico completo.</p></div><div class="dash-ph"><img src="img/app-3.jpg" alt="" loading="lazy" style="object-position:center 55%;"></div><span class="dash-go">→</span></a>
-<a class="dash-app" onclick="showPage('prosperidade')" style="background:linear-gradient(110deg,#3A2A12 0%,#B08A45 100%);"><div class="dash-txt"><h4>💰 Gestor Financeiro</h4><p>Prosperidade Sistémica: a tua relação com o dinheiro, olhada pela constelação familiar.</p></div><div class="dash-ph"><img src="img/app-4.jpg" alt="" loading="lazy" style="object-position:center 4%;"></div><span class="dash-go">→</span></a>
+<a class="dash-app" onclick="showPage('prosperidade')" style="background:linear-gradient(110deg,#3A2A12 0%,#B08A45 100%);"><div class="dash-txt"><h4>💰 Prosperidade Sistémica</h4><p>A tua relação com o dinheiro, olhada pela constelação familiar.</p></div><div class="dash-ph"><img src="img/app-4.jpg" alt="" loading="lazy" style="object-position:center 4%;"></div><span class="dash-go">→</span></a>
 <a class="dash-app" onclick="showPage('oraculo')" style="background:linear-gradient(110deg,#2E2820 0%,#6B4A3A 100%);"><div class="dash-txt"><h4>🔮 Oráculo dos Sonhos</h4><p>Conta o teu sonho e recebe uma leitura simbólica das emoções e padrões por trás dele.</p></div><div class="dash-ph"><img src="img/app-5.jpg" alt="" loading="lazy" style="object-position:center 25%;"></div><span class="dash-go">→</span></a>
 <a class="dash-app" onclick="showPage('maia')" style="background:linear-gradient(110deg,#1A0A2E 0%,#5A2A86 100%);"><div class="dash-txt"><h4>🌙 Calendário Maia</h4><p>Descobre o teu Kin e a energia do dia em que nasceste, segundo o Tzolkin.</p></div><div class="dash-ph"><img src="img/app-6.jpg" alt="" loading="lazy" style="object-position:center 25%;"></div><span class="dash-go">→</span></a>
 </div>
@@ -1471,7 +1471,7 @@
   
   // ── Atalho vindo da página inicial: mentora.html?app=oraculo ──
   (function(){
-    const APPS={mentora:['🌿','Mentora MAVC'],prosperidade:['💰','Gestor Financeiro'],mesa:['🪑','Mesa Sistémica'],oraculo:['🔮','Oráculo dos Sonhos'],maia:['🌙','Calendário Maia']};
+    const APPS={mentora:['🌿','Mentora MAVC'],prosperidade:['💰','Prosperidade Sistémica'],mesa:['🪑','Mesa Sistémica'],oraculo:['🔮','Oráculo dos Sonhos'],maia:['🌙','Calendário Maia']};
     const id=new URLSearchParams(location.search).get('app');
     if(id && APPS[id]){
       window.__goApp=id;
