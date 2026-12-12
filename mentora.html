@@ -69,6 +69,22 @@
     .topbar-back:hover { background: rgba(79,122,82,0.08); }
     .sidebar-back { display: block; text-align: center; text-decoration: none; font-size: 0.8rem; color: var(--sage-lt); border: 1px solid rgba(181,204,182,0.3); border-radius: 2rem; padding: 0.55rem 0; margin-bottom: 0.9rem; }
     .sidebar-back:hover { background: rgba(181,204,182,0.12); }
+    .dash-sec { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; margin: 0 0 1rem; color: var(--text); }
+    .dash-apps { max-width: 760px; margin: 0 0 2rem; }
+    .dash-app { position: relative; display: flex; align-items: center; min-height: 140px; margin-bottom: 1rem; border-radius: 1.5rem; overflow: hidden; cursor: pointer; color: #FDFAF6; box-shadow: 0 8px 24px rgba(46,40,32,.16); transition: transform .25s, box-shadow .25s; text-decoration: none; }
+    .dash-app:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(46,40,32,.25); }
+    .dash-txt { position: relative; z-index: 2; width: 62%; padding: 1.2rem 0 1.2rem 1.5rem; }
+    .dash-tag { display: inline-block; font-size: .6rem; letter-spacing: .16em; font-weight: 500; padding: .2rem .6rem; border-radius: 2rem; background: #E8F3D6; color: #2F5A1E; margin-bottom: .5rem; }
+    .dash-app h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 500; line-height: 1.1; margin-bottom: .4rem; }
+    .dash-app p { font-size: .8rem; font-weight: 300; line-height: 1.5; color: rgba(253,250,246,.85); margin: 0; }
+    .dash-ph { position: absolute; right: 0; top: 0; bottom: 0; width: 42%; }
+    .dash-ph img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 45%); mask-image: linear-gradient(to right, transparent 0, #000 45%); }
+    .dash-go { position: absolute; right: .9rem; bottom: .8rem; z-index: 3; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: rgba(20,16,12,.55); border: 1.5px solid rgba(232,200,120,.9); color: #F0CE82; display: flex; align-items: center; justify-content: center; }
+    @media (min-width: 700px) { .dash-app { min-height: 180px; } .dash-app h4 { font-size: 1.8rem; } .dash-app p { font-size: .88rem; } .dash-txt { padding-left: 2rem; } }
+    #voltarInicio { display: none; padding: .8rem 2rem 0; }
+    #voltarInicio button { background: #fff; border: 1.5px solid var(--sage); color: var(--sage-dk); border-radius: 2rem; padding: .5rem 1.1rem; font-family: 'Jost', sans-serif; font-size: .8rem; font-weight: 500; cursor: pointer; }
+    #voltarInicio button:hover { background: var(--sage-dk); color: #fff; }
+    @media (max-width: 600px) { #voltarInicio { padding: .7rem 1rem 0; } }
     /* ── MESA SISTÉMICA ── */
     .mesa-layout { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); gap: 1.5rem; align-items: start; }
     .mesa-card { background: var(--white); border: 1px solid var(--sand); border-radius: 1.3rem; padding: 1.1rem 1.2rem; margin-bottom: 1rem; }
@@ -324,17 +340,22 @@
           <button class="topbar-mavc" onclick="showPage('mentora')">🌿 Falar com a Mentora</button>
         </div>
       </div>
+      <div id="voltarInicio"><button onclick="showPage('dashboard')">← Início</button></div>
       <!-- DASHBOARD -->
       <div class="page-content active" id="page-dashboard">
         <div class="welcome-hero">
           <h2>Bem-vinda de volta, <em id="heroName">Membro</em>!</h2>
-          <p>Este é o seu espaço de transformação e autoconhecimento. Explore os conteúdos, converse com a Mentora MAVC e agende as suas sessões com a Mônica.</p>
+          <p>Este é o teu espaço de transformação e autoconhecimento. Toca numa das ferramentas abaixo para começar.</p>
         </div>
-        <div class="stats-grid">
-          <div class="stat-card"><div class="stat-icon">🎓</div><div class="stat-value">3</div><div class="stat-label">Cursos em preparação</div></div>
-          <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-value">IA</div><div class="stat-label">Prosperidade Sistémica</div></div>
-          <div class="stat-card"><div class="stat-icon">🌿</div><div class="stat-value">24/7</div><div class="stat-label">Mentora MAVC disponível</div></div>
-        </div>
+<h3 class="dash-sec">Escolhe por onde começar</h3>
+<div class="dash-apps">
+<a class="dash-app" onclick="showPage('mentora')" style="background:linear-gradient(110deg,#2E2820 0%,#4F7A52 100%);"><div class="dash-txt"><h4>🌿 Mentora MAVC</h4><p>A tua mentora virtual, disponível 24h, com o olhar sistémico da Mônica.</p></div><div class="dash-ph"><img src="img/app-2.jpg" alt="" loading="lazy" style="object-position:center 25%;"></div><span class="dash-go">→</span></a>
+<a class="dash-app" onclick="showPage('mesa')" style="background:linear-gradient(110deg,#2A2118 0%,#8A6A45 100%);"><div class="dash-txt"><span class="dash-tag">NOVO</span><h4>🪑 Mesa Sistémica</h4><p>Monta o teu sistema em cima da mesa, roda, muda de lugar e escreve o que sentes.</p></div><div class="dash-ph"><img src="img/app-7.jpg" alt="" loading="lazy" style="object-position:center 20%;"></div><span class="dash-go">→</span></a>
+<a class="dash-app" onclick="showPage('materiais')" style="background:linear-gradient(110deg,#3A2D22 0%,#9A7A56 100%);"><div class="dash-txt"><h4>🗺️ Mapa do Momento Presente</h4><p>Exercício de autoconhecimento sistémico, com o teu diagnóstico completo.</p></div><div class="dash-ph"><img src="img/app-3.jpg" alt="" loading="lazy" style="object-position:center 55%;"></div><span class="dash-go">→</span></a>
+<a class="dash-app" onclick="showPage('prosperidade')" style="background:linear-gradient(110deg,#3A2A12 0%,#B08A45 100%);"><div class="dash-txt"><h4>💰 Gestor Financeiro</h4><p>Prosperidade Sistémica: a tua relação com o dinheiro, olhada pela constelação familiar.</p></div><div class="dash-ph"><img src="img/app-4.jpg" alt="" loading="lazy" style="object-position:center 4%;"></div><span class="dash-go">→</span></a>
+<a class="dash-app" onclick="showPage('oraculo')" style="background:linear-gradient(110deg,#2E2820 0%,#6B4A3A 100%);"><div class="dash-txt"><h4>🔮 Oráculo dos Sonhos</h4><p>Conta o teu sonho e recebe uma leitura simbólica das emoções e padrões por trás dele.</p></div><div class="dash-ph"><img src="img/app-5.jpg" alt="" loading="lazy" style="object-position:center 25%;"></div><span class="dash-go">→</span></a>
+<a class="dash-app" onclick="showPage('maia')" style="background:linear-gradient(110deg,#1A0A2E 0%,#5A2A86 100%);"><div class="dash-txt"><h4>🌙 Calendário Maia</h4><p>Descobre o teu Kin e a energia do dia em que nasceste, segundo o Tzolkin.</p></div><div class="dash-ph"><img src="img/app-6.jpg" alt="" loading="lazy" style="object-position:center 25%;"></div><span class="dash-go">→</span></a>
+</div>
         <div class="grid-2">
           <div class="card">
             <div class="card-header"><span class="card-title">Próxima Sessão</span><span class="card-badge">Agendamento</span></div>
@@ -1911,6 +1932,7 @@
     document.body.scrollTop = 0;
     const titles = { dashboard:'Início', cursos:'Cursos', materiais:'Mapa do Momento Presente 🗺️', mesa:'Mesa Sistémica 🪑', encontro:'Encontro Semanal 🎥', area51:'Área 51 🔒', workshops:'Workshops Gravados 🎬', senha:'Alterar Senha 🔑', mentora:'Mentora MAVC', oraculo:'Oráculo dos Sonhos 🔮', maia:'Calendário Maia 🌙', socio:'Sócio Estratégico 🚀', prosperidade:'Prosperidade Sistémica 💰', porta:'Método P.O.R.T.A. 🌱', adminPanel:'Gerir Membros 👥' };
     document.getElementById('topbarTitle').textContent = titles[id] || id;
+    const vi = document.getElementById('voltarInicio'); if (vi) vi.style.display = id === 'dashboard' ? 'none' : 'block';
     event?.currentTarget?.classList.add('active');
     if (id === 'encontro') carregarGravacoes();
     if (id === 'mesa') setTimeout(() => mesa.init(), 30);
